@@ -1,0 +1,25 @@
+@-webkit-keyframes animateText {
+  from {
+    font-variation-settings: 'slnt' 14;
+  }
+  to {
+    font-variation-settings: 'slnt' 80;
+  }
+}
+
+@keyframes animateText {
+  from {
+    font-variation-settings: 'slnt' 14;
+  }
+  to {
+    font-variation-settings: 'slnt' 80;
+  }
+}
+
+.animateText {
+  -webkit-animation: animateText 2s linear alternate infinite;
+  -moz-animation: animateText 2s linear alternate infinite;
+  -ms-animation: animateText 2s linear alternate infinite;
+  -o-animation: animateText 2s linear alternate infinite;
+  animation: animateText 2s linear alternate infinite;
+}

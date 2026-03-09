@@ -1,0 +1,25 @@
+{
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/*.tests.{js,jsx,ts,tsx}",
+    "**/*.test.{js,jsx,ts,tsx}",
+    "**/*.spec.{js,jsx,ts,tsx}",
+    "**/tests/**",
+    "**/__tests__/**",
+    "**/*.d.ts"
+  ],
+  "ignoreUnused": ["next", "react", "react-dom"],
+  "moduleDirectory": ["node_modules", "src"],
+  "aliases": {
+    "@/actions/*": ["actions/*"],
+    "@/components/*": ["components/*"],
+    "@/constants/*": ["constants/*"],
+    "@/gql/*": ["gql/*"],
+    "@/hooks/*": ["hooks/*"],
+    "@/pages/*": ["pages/*"],
+    "@/store/*": ["store/*"],
+    "@/store": ["store"],
+    "@/types/*": ["types/*"],
+    "@/utils/*": ["utils/*"]
+  }
+}

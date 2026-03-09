@@ -1,0 +1,11 @@
+query SearchTracks($search: String!) {
+  search_tracks(args: { search: $search }) {
+    artist_handle
+    artist_id
+    artist_name
+    artist_picture
+    ipfs_hash_lossy_artwork
+    title
+    track_id
+  }
+}

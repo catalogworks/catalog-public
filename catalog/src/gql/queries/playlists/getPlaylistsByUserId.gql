@@ -1,0 +1,8 @@
+query GetPlaylistsByUserId($userId: String!, $chainsToIgnore: [Int!]) {
+  playlists(
+    where: { creator_id: { _eq: $userId } }
+    order_by: { created_at: desc }
+  ) {
+    ...PlaylistFragment
+  }
+}

@@ -1,0 +1,30 @@
+query GetPlaylistsForTrackDetail(
+  $trackId: uuid!
+  $limit: Int = 22
+  $offset: Int = 0
+) {
+  playlists(
+    limit: $limit
+    offset: $offset
+    where: {
+      tracks: { track: { id: { _eq: $trackId } } }
+      isPrivate: { _eq: false }
+    }
+    order_by: { type: asc, updated_at: desc }
+  ) {
+    creator {
+      name
+    }
+    id
+    ipfs_hash_cover_img
+    slug
+    title
+    tracks_aggregate {
+      aggregate {
+        count
+      }
+    }
+    type
+    updated_at
+  }
+}

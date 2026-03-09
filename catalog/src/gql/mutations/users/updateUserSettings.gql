@@ -1,0 +1,31 @@
+mutation UpdateUserSettings(
+  $id: String!
+  $email: String
+  $handle: String
+  $name: String
+  $accepts_system_emails: Boolean
+) {
+  update_users_by_pk(
+    _set: {
+      email: $email
+      handle: $handle
+      name: $name
+      accepts_system_emails: $accepts_system_emails
+    }
+    pk_columns: { id: $id }
+  ) {
+    id
+    handle
+    name
+    email
+    description
+    picture_uri
+    isArtist
+    accepts_system_emails
+    links {
+      type
+      url
+      user_id
+    }
+  }
+}

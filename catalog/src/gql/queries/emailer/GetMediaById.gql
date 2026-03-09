@@ -1,0 +1,10 @@
+query GetMediaById($inputId: String!) {
+  squidward_ {
+    media(where: { token_id: { _eq: $inputId } }) {
+      token_id
+      token_contract
+      owner
+      prev_owner
+    }
+  }
+}

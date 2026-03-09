@@ -1,0 +1,14 @@
+.stickyHeaderTransition {
+  animation: slide-down 0.2s;
+  animation-timing-function: ease;
+}
+
+@keyframes slide-down {
+  0% {
+    transform: translateY(-50px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}

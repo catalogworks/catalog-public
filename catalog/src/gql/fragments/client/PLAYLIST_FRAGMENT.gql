@@ -1,0 +1,32 @@
+fragment PlaylistFragment on playlists {
+  id
+  created_at
+  creator {
+    id
+    handle
+    name
+    picture_uri
+  }
+  title
+  description
+  isPrivate
+  ipfs_hash_background
+  ipfs_hash_cover_img
+  type
+  tracks(
+    where: {
+      track: {
+        _or: [
+          { chain_id: { _is_null: true } }
+          { chain_id: { _nin: $chainsToIgnore } }
+        ]
+        private: { _neq: true }
+      }
+    }
+    order_by: { order: asc }
+  ) {
+    track {
+      ...TrackFragment
+    }
+  }
+}

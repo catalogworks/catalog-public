@@ -1,0 +1,25 @@
+query GetBookmarksForTrackDetail(
+  $trackId: uuid!
+  $limit: Int = 22
+  $offset: Int = 0
+) {
+  bookmarks(
+    limit: $limit
+    offset: $offset
+    where: { track_id: { _eq: $trackId } }
+    order_by: { updated_at: desc }
+  ) {
+    updated_at
+    track {
+      slug
+      short_url
+    }
+    track_id
+    user {
+      id
+      name
+      handle
+      picture_uri
+    }
+  }
+}

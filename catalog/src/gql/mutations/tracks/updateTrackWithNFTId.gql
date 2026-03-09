@@ -1,0 +1,16 @@
+mutation UpdateTrackWithNFTID(
+  $trackId: uuid!
+  $nftId: String!
+  $contentHash: String
+) {
+  update_tracks_by_pk(pk_columns: { id: $trackId }, _set: { nft_id: $nftId }) {
+    id
+    nft_id
+  }
+  delete_uploads(where: { content_hash: { _eq: $contentHash } }) {
+    returning {
+      id
+    }
+    affected_rows
+  }
+}

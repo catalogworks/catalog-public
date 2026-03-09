@@ -1,0 +1,16 @@
+query SearchUsersByHandleAndName($searchText: String!) {
+  catalog_users(
+    where: {
+      _or: [
+        { handle: { _ilike: $searchText } }
+        { name: { _ilike: $searchText } }
+      ]
+    }
+    limit: 50
+  ) {
+    id
+    name
+    handle
+    picture_uri
+  }
+}

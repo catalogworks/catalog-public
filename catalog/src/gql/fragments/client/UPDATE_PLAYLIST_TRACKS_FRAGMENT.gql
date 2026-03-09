@@ -1,0 +1,21 @@
+fragment UpdatePlaylistTracksFragment on playlists {
+  id
+  created_at
+  creator {
+    id
+    handle
+    name
+    picture_uri
+  }
+  title
+  description
+  isPrivate
+  ipfs_hash_background
+  ipfs_hash_cover_img
+  type
+  tracks(order_by: { order: asc }) {
+    track {
+      ...TrackFragment
+    }
+  }
+}

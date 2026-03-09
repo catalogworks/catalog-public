@@ -1,0 +1,32 @@
+mutation AddUsersToPlaylist($objects: [playlists_users_insert_input!]! = []) {
+  insert_playlists_users(objects: $objects) {
+    returning {
+      id
+      playlist {
+        title
+        tracks {
+          order
+          track {
+            id
+            title
+          }
+        }
+        users {
+          user {
+            id
+            name
+          }
+        }
+      }
+    }
+  }
+}
+
+# {
+# 	"objects":[
+#     {
+#       "space_id": "788afeb4-18d1-41a3-85bf-69567bc480e1",
+#       "user_id": "0xbb0bf9666f703a6dcae390cbb219a9fa3745c0bd"
+#     }
+#   ]
+# }

@@ -1,0 +1,41 @@
+mutation UpdatePlaylistWithTracks(
+  $playlistId: uuid!
+  $title: String!
+  $description: String
+  $isPrivate: Boolean!
+  $ipfs_hash_cover_img: String!
+  $ipfs_hash_background: String
+  $type: playlist_types_enum!
+  $tracks: [playlists_tracks_insert_input!]!
+  $now: timestamptz!
+) {
+  update_playlists_by_pk(
+    _set: {
+      description: $description
+      ipfs_hash_background: $ipfs_hash_background
+      ipfs_hash_cover_img: $ipfs_hash_cover_img
+      isPrivate: $isPrivate
+      title: $title
+      type: $type
+      tracks_updated_at: $now
+    }
+    pk_columns: { id: $playlistId }
+  ) {
+    ...UpdatePlaylistTracksFragment
+  }
+  delete_playlists_tracks(where: { playlist_id: { _eq: $playlistId } }) {
+    returning {
+      id
+      track_id
+    }
+  }
+  insert_playlists_tracks(objects: $tracks) {
+    returning {
+      id
+      track_id
+      playlist {
+        ...UpdatePlaylistTracksFragment
+      }
+    }
+  }
+}

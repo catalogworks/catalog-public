@@ -1,0 +1,150 @@
+- name: catalog_radio
+  definition:
+    url: https://catalog-radio.hasura.app/v1/graphql
+    timeout_seconds: 60
+    customization: {}
+    headers:
+      - name: x-hasura-admin-secret
+        value_from_env: CATALOG_RADIO_GRAPHQL_ADMIN_SECRET
+    forward_client_headers: true
+  comment: 'catalog radio '
+- name: catalog_subgraph
+  definition:
+    url_from_env: CATALOG_SUBGRAPH_ENDPOINT
+    timeout_seconds: 60
+    customization: {}
+- name: squidward
+  definition:
+    url_from_env: SQUIDWARD_ENDPOINT
+    timeout_seconds: 120
+    customization:
+      root_fields_namespace: squidward_
+      type_names:
+        mapping: {}
+        prefix: squidward_
+    headers:
+      - name: x-hasura-admin-secret
+        value_from_env: SQUIDWARD_GRAPHQL_ADMIN_SECRET
+  comment: catalog indexing API V2 (squidward)
+  remote_relationships:
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                token_contract: contract_address
+                token_id: nft_id
+              relationship_type: object
+              source: default
+              table:
+                name: tracks
+                schema: public
+          name: track
+      type_name: token
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                album_id: album_id
+              relationship_type: object
+              source: default
+              table:
+                name: releases
+                schema: public
+          name: release
+        - definition:
+            to_source:
+              field_mapping:
+                album_id: album_id
+              relationship_type: object
+              source: default
+              table:
+                name: release_album_ids
+                schema: public
+          name: releases
+        - definition:
+            to_source:
+              field_mapping:
+                creator: id
+              relationship_type: object
+              source: default
+              table:
+                name: users
+                schema: public
+          name: creator_user
+      type_name: cr_album
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                chain_id: chain_id
+                contract_address: contract_address
+                token_id: nft_id
+              relationship_type: object
+              source: default
+              table:
+                name: tracks
+                schema: public
+          name: track
+      type_name: cr_token
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                recipient: id
+              relationship_type: object
+              source: default
+              table:
+                name: users
+                schema: public
+          name: recipient_user
+      type_name: cr_album_purchased
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                recipient: id
+              relationship_type: object
+              source: default
+              table:
+                name: users
+                schema: public
+          name: recipient_user
+      type_name: cr_token_purchased
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                recipient: id
+              relationship_type: object
+              source: default
+              table:
+                name: users
+                schema: public
+          name: recipient_user
+      type_name: cosign_token_purchased
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                l1_token_address: contract_address
+                l1_token_id: nft_id
+              relationship_type: object
+              source: default
+              table:
+                name: tracks
+                schema: public
+          name: track
+      type_name: cosign_token
+    - relationships:
+        - definition:
+            to_source:
+              field_mapping:
+                chain_id: chain_id
+                contract_address: contract_address
+              relationship_type: object
+              source: default
+              table:
+                name: cr_contracts
+                schema: public
+          name: crc
+      type_name: cr_contract

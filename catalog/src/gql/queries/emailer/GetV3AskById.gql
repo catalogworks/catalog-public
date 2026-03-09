@@ -1,0 +1,10 @@
+query GetV3AskById($inputId: String!) {
+  squidward_ {
+    v3_ask(where: { id: { _eq: $inputId } }) {
+      seller
+      id
+      amount
+      currency_address
+    }
+  }
+}

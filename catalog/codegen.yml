@@ -1,0 +1,12 @@
+generates:
+  ./src/types/__generated__/hasura/types.ts:
+    schema:
+      - http://localhost:8080/v1/graphql:
+          headers:
+            'x-hasura-admin-secret': ${X_HASURA_ADMIN_SECRET}
+    documents:
+      - 'src/gql/**/*.gql'
+    plugins:
+      - typescript
+      - typescript-operations
+      - typed-document-node

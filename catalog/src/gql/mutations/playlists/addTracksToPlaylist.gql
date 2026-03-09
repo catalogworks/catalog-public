@@ -1,0 +1,21 @@
+mutation AddTrackToPlaylist(
+  $objects: [playlists_tracks_insert_input!]!
+  $playlist_id: uuid!
+  $now: timestamptz!
+  $chainsToIgnore: [Int!] = [8453, 84532]
+) {
+  insert_playlists_tracks(objects: $objects) {
+    returning {
+      id
+      playlist {
+        ...PlaylistFragment
+      }
+    }
+  }
+  update_playlists_by_pk(
+    pk_columns: { id: $playlist_id }
+    _set: { tracks_updated_at: $now }
+  ) {
+    tracks_updated_at
+  }
+}

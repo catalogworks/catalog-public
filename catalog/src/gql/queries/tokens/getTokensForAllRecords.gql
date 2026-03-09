@@ -1,0 +1,75 @@
+query getTokensForAllRecords(
+  $offset: Int = 0
+  $limit: Int = 20
+  $orderBy: [squidward_token_order_by!]
+) @cached {
+  squidward_ {
+    token(
+      where: {
+        _and: [
+          { owner: { _neq: "0x0000000000000000000000000000000000000000" } }
+          {
+            _or: [
+              { cnft: { creator: { _is_null: false } } }
+              { media: { creator: { _is_null: false } } }
+            ]
+          }
+        ]
+      }
+      order_by: $orderBy
+      offset: $offset
+      limit: $limit
+    ) {
+      token_id
+      token_index
+      token_contract
+      v1asks(order_by: { created_at_block_number: desc }, limit: 1) {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV1Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV3Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV2Auction {
+        auction_id
+        reserve_price
+        currency_address
+        current_bidder
+        current_bid_amount
+        curator
+        curator_fee_percentage
+        duration
+        expected_end_timestamp
+        approved
+        status
+        seller
+        winner
+      }
+      currentV3Auction {
+        reserve_price
+        currency_address
+        current_bidder
+        current_bid_amount
+        duration
+        expected_end_timestamp
+        status
+        seller
+        winner
+      }
+      track {
+        ...TrackFragment
+      }
+    }
+  }
+}

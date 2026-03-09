@@ -1,0 +1,1 @@
+ALTER TABLE uploads DROP COLUMN royalty_payout_address RESTRICT;

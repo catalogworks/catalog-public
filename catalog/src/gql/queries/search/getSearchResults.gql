@@ -1,0 +1,56 @@
+query getSearchResults($searchText: String!, $chainsToIgnore: [Int!]) {
+  search_tracks2(
+    args: { search: $searchText }
+    where: {
+        private: { _neq: true },
+        _or: [
+            { chain_id: { _is_null: true } },
+            { chain_id: { _nin: $chainsToIgnore } },
+        ]
+    }
+  ) {
+    title
+    ipfs_hash_lossy_artwork
+    artist {
+      handle
+      name
+    }
+    short_url
+    token {
+      owner
+    }
+  }
+  search_artists(args: { search: $searchText }) {
+    handle
+    name
+    picture_uri
+    catalog_aggregate {
+      aggregate {
+        count
+      }
+    }
+  }
+  search_users(args: { search: $searchText }) {
+    handle
+    name
+    picture_uri
+    owned_tokens_count
+  }
+  search_playlists(
+    args: { search: $searchText }
+    where: { isPrivate: { _eq: false } }
+  ) {
+    id
+    title
+    ipfs_hash_cover_img
+    creator {
+      id
+      handle
+    }
+    tracks_aggregate {
+      aggregate {
+        count
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+mutation AddTrackToBookmarks($objects: [bookmarks_insert_input!]!){
+  insert_bookmarks(objects: $objects){
+    returning{
+      id
+      user_id
+      created_at
+      track_id
+    }
+  }
+}

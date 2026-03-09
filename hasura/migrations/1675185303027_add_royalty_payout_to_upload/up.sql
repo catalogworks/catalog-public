@@ -1,0 +1,1 @@
+ALTER TABLE uploads ADD COLUMN royalty_payout_address text;

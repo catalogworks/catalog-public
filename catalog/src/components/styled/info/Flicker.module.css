@@ -1,0 +1,9 @@
+.flicker {
+  animation: flicker 2s linear infinite;
+}
+
+@keyframes flicker {
+  50% {
+    opacity: 0.2;
+  }
+}

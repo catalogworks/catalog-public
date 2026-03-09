@@ -1,0 +1,8 @@
+mutation ToggleCosignOptOutForUpload($uploadId: uuid!, $optOut: Boolean!) {
+  update_uploads_by_pk(
+    pk_columns: { id: $uploadId }
+    _set: { opt_out_of_cosigns: $optOut }
+  ) {
+    ...UploadFragment
+  }
+}

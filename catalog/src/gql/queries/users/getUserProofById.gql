@@ -1,0 +1,5 @@
+query GetUserProofById($id: String!) {
+  users_by_pk(id: $id) {
+    proof
+  }
+}

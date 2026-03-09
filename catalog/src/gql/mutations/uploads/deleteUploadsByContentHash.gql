@@ -1,0 +1,7 @@
+mutation DeleteUploadsByContentHash($contentHashes: [String!]!) {
+  delete_uploads(where: { content_hash: { _in: $contentHashes } }) {
+    returning {
+      ...UploadFragment
+    }
+  }
+}

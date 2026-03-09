@@ -1,0 +1,7 @@
+query GetCnftTokenIdByMintTx($txHash: String!) {
+  squidward_ {
+    cnft(where: { created_at_tx_hash: { _eq: $txHash } }) {
+      id
+    }
+  }
+}

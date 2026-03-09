@@ -1,0 +1,57 @@
+query GetCatalogByUserId($userId: String) {
+  squidward_ {
+    token(
+      where: {
+        creator: { _ilike: $userId }
+        owner: { _neq: "0x0000000000000000000000000000000000000000" }
+      }
+      order_by: { created_at_block_timestamp: desc }
+    ) {
+      id
+      created_at_block_timestamp
+      currentV1Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV3Ask {
+        amount
+        currency_address
+      }
+      currentV2Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+      }
+      currentV3Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+      }
+      v1asks(order_by: { created_at_block_number: desc }, limit: 1) {
+        amount
+        currency_address
+        seller
+        status
+      }
+      track {
+        id
+        short_url
+        duration
+        ipfs_hash_lossy_audio
+        ipfs_hash_lossy_artwork
+        project_title
+        title
+        chain_id
+        private
+        artist {
+          name
+          handle
+        }
+      }
+    }
+  }
+}

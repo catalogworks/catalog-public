@@ -1,0 +1,8 @@
+query GetUserForEmail($id: String!) {
+  users_by_pk(id: $id) {
+    name
+    email
+    accepts_system_emails
+    handle
+  }
+}

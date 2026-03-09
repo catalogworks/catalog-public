@@ -1,0 +1,21 @@
+actions:
+  - name: CreateUser
+    definition:
+      kind: synchronous
+      handler: https://global-ring-otter.glitch.me/CreateUser
+      forward_client_headers: true
+  - name: GetUsers
+    definition:
+      kind: ""
+      handler: https://evanescent-lackadaisical-menu.glitch.me/GetUsers
+      forward_client_headers: true
+      headers:
+        - name: PEEPEE
+          value: PEEPEE
+custom_types:
+  enums: []
+  input_objects: []
+  objects:
+    - name: GetUsersOutput
+    - name: CreateUserOutput
+  scalars: []

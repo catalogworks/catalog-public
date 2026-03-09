@@ -1,0 +1,66 @@
+query getTokensForBuyNow(
+  $offset: Int = 0
+  $limit: Int = 20
+  $orderBy: [squidward_token_order_by!]
+) @cached {
+  squidward_ {
+    token(
+      where: {
+        _or: [
+          { cnft: { creator: { _is_null: false } } }
+          { media: { creator: { _is_null: false } } }
+        ]
+        _and: {
+          _or: [
+            { currentV1Ask: { status: { _eq: "CREATED" } } }
+            { currentV3Ask: { status: { _eq: "CREATED" } } }
+          ]
+        }
+      }
+      offset: $offset
+      limit: $limit
+      order_by: $orderBy
+    ) {
+      token_id
+      token_index
+      token_contract
+      created_at_block_number
+      currentV1Ask {
+        status
+        amount
+        currency_address
+        seller
+      }
+      v1asks(order_by: { created_at_block_number: desc }, limit: 1) {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV3Ask {
+        status
+        amount
+        currency_address
+        seller
+        created_at_block_number
+      }
+      currentV2Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+        created_at_block_number
+      }
+      currentV3Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+        created_at_block_number
+      }
+      track {
+        ...TrackFragment
+      }
+    }
+  }
+}

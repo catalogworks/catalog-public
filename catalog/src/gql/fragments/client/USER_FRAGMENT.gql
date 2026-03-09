@@ -1,0 +1,20 @@
+fragment UserFragment on users {
+  id
+  name
+  handle
+  description
+  picture_uri
+  isArtist
+  isCurator
+  catalog(where: { private: { _neq: true } }, order_by: { created_at: desc }) {
+    ...TrackFragment
+  }
+  links {
+    type
+    url
+    user_id
+  }
+  playlists(order_by: { created_at: desc }) {
+    ...PlaylistFragment
+  }
+}

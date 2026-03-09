@@ -1,0 +1,9 @@
+query GetArtistTrackWithShortURL($artist_id: String!, $short_url: String!) {
+  tracks(
+    where: {
+      _and: { short_url: { _eq: $short_url }, artist_id: { _eq: $artist_id } }
+    }
+  ) {
+    ...TrackFragment
+  }
+}

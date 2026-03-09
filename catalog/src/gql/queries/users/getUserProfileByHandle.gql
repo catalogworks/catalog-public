@@ -1,0 +1,29 @@
+query GetUserProfileByHandle(
+  $handle: String!
+  $chainsToIgnore: [Int!] = [8453, 84532]
+) {
+  catalog_users(where: { handle: { _eq: $handle } }) {
+    id
+    name
+    handle
+    picture_uri
+    description
+    isArtist
+    isCurator
+    isEmailVerified
+    catalog(
+      where: { private: { _neq: true } }
+      order_by: { created_at: desc }
+    ) {
+      ...TrackFragment
+    }
+    links {
+      type
+      url
+      user_id
+    }
+    playlists(order_by: { created_at: desc }) {
+      ...PlaylistFragment
+    }
+  }
+}

@@ -1,0 +1,36 @@
+query GetTrackById($trackId: uuid!) {
+  tracks_by_pk(id: $trackId) {
+    id
+    title
+    description
+    nft_id
+    ipfs_hash_audio
+    ipfs_hash_lossy_audio
+    ipfs_hash_lossy_artwork
+    ipfs_hash_artwork
+    ipfs_hash_metadata
+    nft_content_hash
+    nft_metadata_hash
+    artist_fee
+    created_at
+    duration
+    artist {
+      id
+      name
+      handle
+    }
+    track_number
+    project_title
+    project_notes
+    short_url
+    mime_type
+    contract_address
+    opted_out_of_cosigns
+    private
+    token {
+      cosign_tokens {
+        chain_id
+      }
+    }
+  }
+}

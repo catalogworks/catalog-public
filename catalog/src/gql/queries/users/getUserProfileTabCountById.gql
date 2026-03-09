@@ -1,0 +1,65 @@
+query getUserProfileTabCountById($id: String!) {
+  squidward_ {
+    token_aggregate(
+      where: { _and: { owner: { _ilike: $id }, creator: { _nilike: $id } } }
+    ) {
+      aggregate {
+        count
+      }
+    }
+    cnft_aggregate(
+      where: {
+        _and: { royalty_payout_address: { _ilike: $id } }
+        creator: { _nilike: $id }
+      }
+    ) {
+      aggregate {
+        count
+      }
+    }
+    v2_auction_aggregate(
+      where: {
+        _and: { curator: { _ilike: $id } }
+        seller: { _nilike: $id }
+        status: { _neq: "CANCELED" }
+      }
+    ) {
+      aggregate {
+        count
+      }
+    }
+    v1_offer_aggregate(
+      where: { _and: { offerer: { _ilike: $id }, status: { _eq: "CREATED" } } }
+    ) {
+      aggregate {
+        count
+      }
+    }
+  }
+  tracks_aggregate(where:
+    { _and: [
+      { artist_id: { _ilike: $id }}, 
+      { private: { _neq: true }}, 
+      { _or: [
+        { chain_id: { _is_null: true }}, 
+        { chain_id: { _nin: [8453, 84532]}}
+      ]}
+    ]}
+  ) {
+    aggregate {
+      count
+    }
+  }
+  playlists_aggregate(where: { creator_id: { _ilike: $id } }) {
+    aggregate {
+      count
+    }
+  }
+  bookmarks_aggregate(
+    where: { user: { id: { _ilike: $id } }, track: { private: { _neq: true } } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+}

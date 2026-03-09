@@ -1,0 +1,5 @@
+mutation CreateUpload($upload: uploads_insert_input!) {
+  insert_uploads_one(object: $upload) {
+    ...UploadFragment
+  }
+}

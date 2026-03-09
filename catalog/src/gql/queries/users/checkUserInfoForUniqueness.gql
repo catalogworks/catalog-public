@@ -1,0 +1,19 @@
+query CheckUserInfoForUniqueness($id: String!, $handle: String!) {
+  catalog_users(
+    where: { _or: [{ id: { _eq: $id } }, { handle: { _eq: $handle } }] }
+  ) {
+    id
+    name
+    handle
+    description
+    picture_uri
+    isArtist
+    catalog(order_by: { created_at: desc }) {
+      ...TrackFragment
+    }
+    links {
+      type
+      url
+    }
+  }
+}

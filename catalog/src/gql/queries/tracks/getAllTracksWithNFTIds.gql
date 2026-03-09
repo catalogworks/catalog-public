@@ -1,0 +1,19 @@
+query GetAllTracksWithNFTIDs(
+  $orderBy: [tracks_order_by!] = [{ created_at: desc }]
+  $offset: Int = 0
+  $limit: Int
+) {
+  tracks_aggregate(where: { nft_id: { _is_null: false } }) {
+    aggregate {
+      count
+    }
+  }
+  tracks(
+    where: { nft_id: { _is_null: false }, private: { _neq: true } }
+    order_by: $orderBy
+    offset: $offset
+    limit: $limit
+  ) {
+    ...TrackFragment
+  }
+}

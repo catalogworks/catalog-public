@@ -1,0 +1,62 @@
+query getTokensForPlaylist($tokenContract: String!, $tokenIds: [String!])
+@cached {
+  squidward_ {
+    token(
+      where: {
+        token_contract: { _ilike: $tokenContract }
+        token_id: { _in: $tokenIds }
+      }
+    ) {
+      token_id
+      token_index
+      token_contract
+      v1asks(order_by: { created_at_block_number: desc }, limit: 1) {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV1Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV3Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV2Auction {
+        auction_id
+        reserve_price
+        currency_address
+        current_bidder
+        current_bid_amount
+        curator
+        curator_fee_percentage
+        duration
+        expected_end_timestamp
+        approved
+        status
+        seller
+        winner
+      }
+      currentV3Auction {
+        reserve_price
+        currency_address
+        current_bidder
+        current_bid_amount
+        duration
+        expected_end_timestamp
+        status
+        seller
+        winner
+      }
+      track {
+        ...TrackFragment
+      }
+    }
+  }
+}

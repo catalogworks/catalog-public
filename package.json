@@ -1,0 +1,44 @@
+{
+  "name": "project-catalog",
+  "packageManager": "yarn@3.5.0",
+  "private": true,
+  "scripts": {
+    "local": "yarn dev & yarn rest-api:dev",
+    "local:next": "yarn dev",
+    "local:docker": "yarn dev & yarn docker:rest-api:local",
+    "local:docker:dev": "yarn dev & yarn docker:rest-api",
+    "dcu": "doppler run -- docker compose -f hasura/docker-compose.yml up --build -d",
+    "dcu-squidward": "doppler run -- docker compose -f hasura/squidward.docker-compose.yml up --build -d",
+    "dcs": "doppler run -- docker compose -f hasura/docker-compose.yml stop",
+    "dcs-squidward": "doppler run -- docker compose -f hasura/squidward.docker-compose.yml stop",
+    "dcu-local": "doppler run -- bash hasura/local_sync.sh && doppler run -- docker compose -f hasura/docker-compose.yml up --build -d",
+    "dcu-local-fresh": "doppler run -- docker compose -f hasura/fresh-docker-compose.yml up --build -d",
+    "dcu-local-rest": "doppler run -- bash hasura/local_sync.sh && doppler run -- docker compose -f hasura/restapicombined.docker-compose.yml up --build -d",
+    "dcu-local-squidward": "doppler run -- bash hasura/local_sync.sh && doppler run -- docker compose -f hasura/squidward.docker-compose.yml up --build -d",
+    "dcs-local": "doppler run -- docker compose -f hasura/docker-compose.yml down && docker image rm -f $(docker image ls -q) && docker volume rm -f $(docker volume ls -q)",
+    "dcs-local-squidward": "doppler run -- docker compose -f hasura/squidward.docker-compose.yml down && docker image rm -f $(docker image ls -q) && docker volume rm -f $(docker volume ls -q)",
+    "hasura-init": "bash init/hasura.sh",
+    "hasura-init-fresh": "bash init/hasura-fresh.sh",
+    "rest-api:dev": "doppler run -- bun run ./catalog-rest-api/src/index.ts",
+    "docker:rest-api": "doppler run -- docker compose -f catalog-rest-api/dev.docker-compose.yaml up --build",
+    "docker:rest-api:local": "cd ./catalog-rest-api && doppler run -- bun run dev:docker:local",
+    "build": "yarn workspaces foreach -p --exclude catalog run build",
+    "dev": "yarn workspace catalog dev",
+    "start": "yarn workspace catalog start",
+    "lint": "yarn workspace catalog lint",
+    "test": "yarn workspace catalog test",
+    "test-rest-api": "cd ./catalog-rest-api && bun test",
+    "test-debug": "yarn workspace catalog test-debug",
+    "generate": "yarn workspace catalog generate",
+    "ls": "yarn workspaces list"
+  },
+  "workspaces": [
+    "catalog"
+  ],
+  "engines": {
+    "node": "20.x"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.6.3"
+  }
+}

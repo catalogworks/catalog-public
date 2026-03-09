@@ -1,0 +1,5 @@
+mutation DeleteUpload($uploadId: uuid!) {
+  delete_uploads_by_pk(id: $uploadId) {
+    ...UploadFragment
+  }
+}

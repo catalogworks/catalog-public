@@ -1,0 +1,16 @@
+query GetAllTracksByArtistId($artistId: String!, $chainsToIgnore: [Int!]) {
+  tracks(
+    where: {
+      artist_id: { _eq: $artistId }
+      nft_id: { _is_null: false }
+      private: { _neq: true },
+      _or: [
+          { chain_id: { _is_null: true } },
+          { chain_id: { _nin: $chainsToIgnore } },
+      ]
+    }
+    order_by: { created_at: desc }
+  ) {
+    ...TrackFragment
+  }
+}

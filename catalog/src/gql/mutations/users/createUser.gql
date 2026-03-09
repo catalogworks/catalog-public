@@ -1,0 +1,16 @@
+mutation CreateUser(
+  $id: String!
+  $handle: String!
+  $name: String
+  $email: String
+) {
+  insert_users_one(
+    object: { id: $id, handle: $handle, name: $name, email: $email }
+  ) {
+    id
+    handle
+    name
+    email
+    picture_uri
+  }
+}

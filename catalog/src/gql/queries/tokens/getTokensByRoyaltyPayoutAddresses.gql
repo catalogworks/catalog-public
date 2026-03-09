@@ -1,0 +1,50 @@
+query GetTokensByRoyaltyPayoutAddresses($addresses: [String!]) {
+  squidward_ {
+    token(where: { cnft: { royalty_payout_address: { _in: $addresses } } }) {
+      id
+      creator
+      created_at_block_timestamp
+      currentV1Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV3Ask {
+        amount
+        currency_address
+      }
+      currentV2Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+      }
+      currentV3Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+      }
+      v1asks(order_by: { created_at_block_number: desc }, limit: 1) {
+        amount
+        currency_address
+        seller
+        status
+      }
+      track {
+        id
+        short_url
+        duration
+        ipfs_hash_lossy_audio
+        ipfs_hash_lossy_artwork
+        project_title
+        title
+        artist {
+          name
+          handle
+        }
+      }
+    }
+  }
+}

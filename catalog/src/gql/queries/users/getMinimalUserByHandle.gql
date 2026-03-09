@@ -1,0 +1,12 @@
+query GetMinimalUserByHandle($handle: String!) {
+  catalog_users(where: { handle: { _eq: $handle } }) {
+    id
+    name
+    handle
+    description
+    picture_uri
+    isArtist
+    isCurator
+    isEmailVerified
+  }
+}

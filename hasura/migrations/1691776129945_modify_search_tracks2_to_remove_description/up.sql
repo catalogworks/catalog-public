@@ -1,0 +1,23 @@
+CREATE OR REPLACE FUNCTION public.search_tracks2(search text) RETURNS SETOF tracks LANGUAGE sql STABLE AS $$
+SELECT tracks.*
+FROM tracks
+JOIN users AS artist ON tracks.artist_id = artist.id
+WHERE tracks.title ILIKE search || '%'
+   OR tracks.artist_id::text ILIKE search || '%'
+   OR artist.name ILIKE search || '%'
+   OR artist.handle ILIKE search || '%'
+ORDER BY similarity(tracks.title || ' ' || artist.name || ' ' || artist.handle || ' ' || tracks.artist_id, search) DESC
+LIMIT 5;
+$$;
+
+CREATE OR REPLACE FUNCTION public.search_playlists(search text) RETURNS SETOF playlists LANGUAGE sql STABLE AS $$
+SELECT playlists.*
+FROM playlists
+JOIN users AS creator ON playlists.creator_id = creator.id
+WHERE playlists.title ILIKE search || '%' 
+  OR playlists.creator_id::text ILIKE search || '%'
+  OR creator.name ILIKE search || '%'
+  OR creator.handle ILIKE search || '%'
+ORDER BY similarity(playlists.title || ' ' || creator.name || ' ' || creator.handle || ' ' || playlists.creator_id, search) DESC
+LIMIT 5;
+$$;

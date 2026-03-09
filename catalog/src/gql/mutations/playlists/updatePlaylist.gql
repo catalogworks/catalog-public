@@ -1,0 +1,23 @@
+mutation UpdatePlaylist(
+  $playlistId: uuid!
+  $title: String!
+  $description: String
+  $isPrivate: Boolean!
+  $ipfs_hash_cover_img: String!
+  $ipfs_hash_background: String
+  $type: playlist_types_enum!
+) {
+  update_playlists_by_pk(
+    _set: {
+      description: $description
+      ipfs_hash_background: $ipfs_hash_background
+      ipfs_hash_cover_img: $ipfs_hash_cover_img
+      isPrivate: $isPrivate
+      title: $title
+      type: $type
+    }
+    pk_columns: { id: $playlistId }
+  ) {
+    ...UpdatePlaylistTracksFragment
+  }
+}

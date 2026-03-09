@@ -1,0 +1,8 @@
+query GetAllArtists {
+  catalog_users(
+    where: { isArtist: { _eq: true } }
+    order_by: { created_at: desc }
+  ) {
+    id
+  }
+}

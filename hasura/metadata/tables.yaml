@@ -1,0 +1,5137 @@
+- table:
+    name: album_mint_configurations
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+        columns:
+          - max_token_id
+          - nonce
+          - release_id
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+        columns:
+          - max_token_id
+          - nonce
+          - release_id
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - created_at
+          - max_token_id
+          - nonce
+          - release_id
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+        filter:
+          release:
+            is_hidden_by_catalog:
+              _eq: false
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - created_at
+          - max_token_id
+          - nonce
+          - release_id
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+        filter:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - created_at
+          - max_token_id
+          - nonce
+          - release_id
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+        filter:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - max_token_id
+          - nonce
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+        filter:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - max_token_id
+          - nonce
+          - signature
+          - signed_token_data
+          - signed_token_data_json
+          - transaction_id
+        filter:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+      comment: ""
+- table:
+    name: bookmarks
+    schema: public
+  object_relationships:
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+    - name: user
+      using:
+        foreign_key_constraint_on: user_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - track_id
+          - user_id
+    - role: user
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - track_id
+          - user_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - created_at
+          - deleted_at
+          - updated_at
+          - user_id
+          - id
+          - track_id
+        filter: {}
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - created_at
+          - deleted_at
+          - updated_at
+          - user_id
+          - id
+          - track_id
+        filter: {}
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - created_at
+          - deleted_at
+          - updated_at
+          - user_id
+          - id
+          - track_id
+        filter: {}
+        allow_aggregations: true
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - track_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check: null
+    - role: user
+      permission:
+        columns:
+          - track_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check: null
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+- table:
+    name: catalog_selects
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+    - name: selected_by_user
+      using:
+        foreign_key_constraint_on: selected_by
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - created_at
+          - updated_at
+          - type
+          - id
+          - release_id
+          - track_id
+          - order
+          - selected_by
+        filter: {}
+      comment: ""
+    - role: minion
+      permission:
+        columns:
+          - created_at
+          - updated_at
+          - type
+          - id
+          - release_id
+          - track_id
+          - order
+          - selected_by
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - created_at
+          - updated_at
+          - type
+          - id
+          - release_id
+          - track_id
+          - order
+          - selected_by
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - created_at
+          - updated_at
+          - type
+          - id
+          - release_id
+          - track_id
+          - order
+          - selected_by
+        filter: {}
+      comment: ""
+- table:
+    name: collaborator_types
+    schema: public
+  is_enum: true
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - description
+          - value
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - description
+          - value
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - description
+          - value
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+- table:
+    name: collaborators
+    schema: public
+  object_relationships:
+    - name: collaborator_type
+      using:
+        foreign_key_constraint_on: type
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+    - name: user
+      using:
+        foreign_key_constraint_on: collaborator_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - track:
+                    artist:
+                      isArtist:
+                        _eq: true
+                - track:
+                    artist:
+                      is_label:
+                        _eq: true
+        columns:
+          - collaborator_id
+          - track_id
+          - type
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - track:
+                    artist:
+                      isArtist:
+                        _eq: true
+                - track:
+                    artist:
+                      is_label:
+                        _eq: true
+        columns:
+          - collaborator_id
+          - track_id
+          - type
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - collaborator_id
+          - id
+          - track_id
+          - type
+        filter:
+          track:
+            is_hidden_by_catalog:
+              _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - collaborator_id
+          - id
+          - track_id
+          - type
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+            - track:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - collaborator_id
+          - type
+          - id
+          - track_id
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+            - track:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - type
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - type
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: collection_signatures
+    schema: public
+  object_relationships:
+    - name: user
+      using:
+        foreign_key_constraint_on: creator_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    isArtist:
+                      _eq: true
+                - user:
+                    is_label:
+                      _eq: true
+        columns:
+          - chain_id
+          - creator_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    isArtist:
+                      _eq: true
+                - user:
+                    is_label:
+                      _eq: true
+        columns:
+          - chain_id
+          - creator_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - chain_id
+          - created_at
+          - creator_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+          - updated_at
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - chain_id
+          - created_at
+          - creator_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+          - updated_at
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - chain_id
+          - created_at
+          - creator_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+          - updated_at
+        filter: {}
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - chain_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+        filter:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    isArtist:
+                      _eq: true
+                - user:
+                    is_label:
+                      _eq: true
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - chain_id
+          - nonce
+          - signature
+          - signed_token_data
+          - transaction_hash
+        filter:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    isArtist:
+                      _eq: true
+                - user:
+                    is_label:
+                      _eq: true
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: cr_contracts
+    schema: public
+  object_relationships:
+    - name: user
+      using:
+        foreign_key_constraint_on: user_id
+  computed_fields:
+    - name: current_album_nonce
+      definition:
+        function:
+          name: get_max_album_nonce_for_contract
+          schema: public
+        session_argument: hasura_session
+      comment: gets the max album nonce across all albums for a user
+    - name: current_album_payout_nonce
+      definition:
+        function:
+          name: get_max_album_payout_nonce_for_contract
+          schema: public
+        session_argument: hasura_session
+      comment: gets the current nonce for updating album payout address
+    - name: current_nonce
+      definition:
+        function:
+          name: get_max_nonce_for_contract
+          schema: public
+        session_argument: hasura_session
+      comment: gets the max nonce across a tracks for a user
+    - name: current_token_id
+      definition:
+        function:
+          name: get_max_album_token_id_for_contract
+          schema: public
+        session_argument: hasura_session
+      comment: gets the max signed tokenId across all albums for a user
+    - name: current_token_payout_nonce
+      definition:
+        function:
+          name: get_max_token_payout_nonce_for_contract
+          schema: public
+        session_argument: hasura_session
+      comment: gets current nonce for updating token payout address
+  remote_relationships:
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - chain_id
+            - contract_address
+          remote_field:
+            cr_contract:
+              arguments:
+                where:
+                  chain_id:
+                    _eq: $chain_id
+                  contract_address:
+                    _eq: $contract_address
+          remote_schema: squidward
+      name: crc
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    is_label:
+                      _eq: true
+                - user:
+                    isArtist:
+                      _eq: true
+        columns:
+          - chain_id
+          - contract_address
+          - user_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    is_label:
+                      _eq: true
+                - user:
+                    isArtist:
+                      _eq: true
+        columns:
+          - chain_id
+          - contract_address
+          - user_id
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - chain_id
+          - contract_address
+          - user_id
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - chain_id
+          - contract_address
+          - user_id
+        computed_fields:
+          - current_album_nonce
+          - current_album_payout_nonce
+          - current_nonce
+          - current_token_id
+          - current_token_payout_nonce
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - chain_id
+          - contract_address
+          - user_id
+        computed_fields:
+          - current_album_nonce
+          - current_album_payout_nonce
+          - current_nonce
+          - current_token_id
+          - current_token_payout_nonce
+        filter: {}
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - contract_address
+        filter:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    is_label:
+                      _eq: true
+                - user:
+                    isArtist:
+                      _eq: true
+        check: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - contract_address
+        filter:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    is_label:
+                      _eq: true
+                - user:
+                    isArtist:
+                      _eq: true
+        check: {}
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    is_label:
+                      _eq: true
+                - user:
+                    isArtist:
+                      _eq: true
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - user:
+                    is_label:
+                      _eq: true
+                - user:
+                    isArtist:
+                      _eq: true
+      comment: ""
+- table:
+    name: draft_release_tracks
+    schema: public
+  object_relationships:
+    - name: draft_release
+      using:
+        foreign_key_constraint_on: draft_release_id
+    - name: draft_track
+      using:
+        foreign_key_constraint_on: draft_track_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - draft_release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - draft_release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - draft_release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - draft_release_id
+          - draft_track_id
+          - nonce
+          - order
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - draft_release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - draft_release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - draft_release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - draft_release_id
+          - draft_track_id
+          - nonce
+          - order
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - nonce
+          - order
+          - draft_release_id
+          - draft_track_id
+          - id
+        filter:
+          _or:
+            - _and:
+                - draft_release:
+                    is_hidden_by_artist:
+                      _eq: false
+                - draft_release:
+                    is_hidden_by_catalog:
+                      _eq: false
+            - draft_release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - nonce
+          - order
+          - draft_release_id
+          - draft_track_id
+          - id
+        filter:
+          _or:
+            - _and:
+                - draft_release:
+                    is_hidden_by_artist:
+                      _eq: false
+                - draft_release:
+                    is_hidden_by_catalog:
+                      _eq: false
+            - draft_release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - draft_release_id
+          - draft_track_id
+          - nonce
+          - order
+        filter:
+          draft_release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - draft_release_id
+          - draft_track_id
+          - nonce
+          - order
+        filter:
+          _and:
+            - draft_track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - draft_release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - draft_release:
+                creator:
+                  isArtist:
+                    _eq: true
+        check: {}
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          draft_release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          draft_release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: draft_releases
+    schema: public
+  object_relationships:
+    - name: creator
+      using:
+        manual_configuration:
+          column_mapping:
+            creator_id: id
+          insertion_order: null
+          remote_table:
+            name: users
+            schema: public
+    - name: release_genre
+      using:
+        manual_configuration:
+          column_mapping:
+            genre: id
+          insertion_order: null
+          remote_table:
+            name: tags
+            schema: public
+    - name: release_type
+      using:
+        manual_configuration:
+          column_mapping:
+            type: value
+          insertion_order: null
+          remote_table:
+            name: release_types
+            schema: public
+  array_relationships:
+    - name: draft_tracks
+      using:
+        manual_configuration:
+          column_mapping:
+            id: draft_release_id
+          insertion_order: null
+          remote_table:
+            name: draft_release_tracks
+            schema: public
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - creator:
+                    isArtist:
+                      _eq: true
+                - creator:
+                    is_label:
+                      _eq: true
+        columns:
+          - album_id
+          - artwork_uri
+          - chain_id
+          - collaborators
+          - creator_id
+          - deleted_at
+          - description
+          - genre
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - publish_date
+          - release_date
+          - short_url
+          - splits
+          - tags
+          - title
+          - type
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - creator:
+                    isArtist:
+                      _eq: true
+                - creator:
+                    is_label:
+                      _eq: true
+        columns:
+          - album_id
+          - artwork_uri
+          - chain_id
+          - collaborators
+          - creator_id
+          - deleted_at
+          - description
+          - genre
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - release_date
+          - short_url
+          - splits
+          - tags
+          - title
+          - type
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - chain_id
+          - collaborators
+          - created_at
+          - creator_id
+          - deleted_at
+          - description
+          - genre
+          - id
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - publish_date
+          - release_date
+          - short_url
+          - splits
+          - tags
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        filter:
+          _or:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _and:
+                - release_date:
+                    _lte: now()
+                - is_hidden_by_artist:
+                    _eq: false
+                - is_hidden_by_catalog:
+                    _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - chain_id
+          - collaborators
+          - created_at
+          - creator_id
+          - deleted_at
+          - description
+          - genre
+          - id
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - publish_date
+          - release_date
+          - short_url
+          - splits
+          - tags
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        filter:
+          _or:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _and:
+                - release_date:
+                    _lte: now()
+                - is_hidden_by_artist:
+                    _eq: false
+                - is_hidden_by_catalog:
+                    _eq: false
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - collaborators
+          - deleted_at
+          - description
+          - genre
+          - is_hidden_by_artist
+          - label
+          - payout_address
+          - price
+          - publish_date
+          - release_date
+          - short_url
+          - splits
+          - tags
+          - title
+          - type
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - collaborators
+          - deleted_at
+          - description
+          - genre
+          - is_hidden_by_artist
+          - label
+          - payout_address
+          - price
+          - publish_date
+          - release_date
+          - short_url
+          - splits
+          - tags
+          - title
+          - type
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: draft_tracks
+    schema: public
+  object_relationships:
+    - name: artist
+      using:
+        manual_configuration:
+          column_mapping:
+            artist_id: id
+          insertion_order: null
+          remote_table:
+            name: users
+            schema: public
+  computed_fields:
+    - name: draft_release
+      definition:
+        function:
+          name: get_draft_release_for_draft_track
+          schema: public
+        session_argument: hasura_session
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - archived_album_id
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - collaborators
+          - contract_address
+          - created_at
+          - deleted_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - splits
+          - tags
+          - title
+          - track_number
+          - updated_at
+          - version
+      comment: ""
+    - role: user
+      permission:
+        check:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - collaborators
+          - contract_address
+          - created_at
+          - deleted_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - splits
+          - tags
+          - title
+          - track_number
+          - updated_at
+          - version
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - archived_album_id
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - collaborators
+          - contract_address
+          - created_at
+          - deleted_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_hidden_by_catalog
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - splits
+          - tags
+          - title
+          - track_number
+          - updated_at
+          - version
+        filter:
+          _or:
+            - artist_id:
+                _eq: X-Hasura-User-Id
+            - is_hidden_by_catalog:
+                _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - archived_album_id
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - collaborators
+          - contract_address
+          - created_at
+          - deleted_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_hidden_by_catalog
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - splits
+          - tags
+          - title
+          - track_number
+          - updated_at
+          - version
+        filter:
+          _or:
+            - artist_id:
+                _eq: X-Hasura-User-Id
+            - is_hidden_by_catalog:
+                _eq: false
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - archived_album_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - collaborators
+          - deleted_at
+          - description
+          - duration
+          - ipfs_hash_audio
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - splits
+          - tags
+          - title
+          - track_number
+        filter:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - archived_album_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - collaborators
+          - deleted_at
+          - description
+          - duration
+          - ipfs_hash_audio
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - splits
+          - tags
+          - title
+          - track_number
+        filter:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          artist_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          artist_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: email_subscriptions
+    schema: public
+  object_relationships:
+    - name: subscriber
+      using:
+        foreign_key_constraint_on: subscriber_id
+    - name: subscribing
+      using:
+        foreign_key_constraint_on: subscribing_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          subscriber_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - subscriber_id
+          - subscribing_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          subscriber_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - subscriber_id
+          - subscribing_id
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - subscriber_id
+          - subscribing_id
+          - created_at
+          - id
+        filter:
+          _or:
+            - subscriber_id:
+                _eq: X-Hasura-User-Id
+            - subscribing_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - subscriber_id
+          - subscribing_id
+          - created_at
+          - id
+        filter:
+          _or:
+            - subscriber_id:
+                _eq: X-Hasura-User-Id
+            - subscribing_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          _or:
+            - subscriber_id:
+                _eq: X-Hasura-User-Id
+            - subscribing_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          _or:
+            - subscriber_id:
+                _eq: X-Hasura-User-Id
+            - subscribing_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: featured_items
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - button_text
+          - created_at
+          - description
+          - id
+          - image_position
+          - image_uri
+          - order
+          - release_id
+          - title
+          - type
+          - updated_at
+          - url
+        filter: {}
+      comment: ""
+    - role: minion
+      permission:
+        columns:
+          - button_text
+          - created_at
+          - description
+          - id
+          - image_position
+          - image_uri
+          - order
+          - release_id
+          - title
+          - type
+          - updated_at
+          - url
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - button_text
+          - created_at
+          - description
+          - id
+          - image_position
+          - image_uri
+          - order
+          - release_id
+          - title
+          - type
+          - updated_at
+          - url
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - button_text
+          - created_at
+          - description
+          - id
+          - image_position
+          - image_uri
+          - order
+          - release_id
+          - title
+          - type
+          - updated_at
+          - url
+        filter: {}
+      comment: ""
+- table:
+    name: follows
+    schema: public
+  object_relationships:
+    - name: follower
+      using:
+        foreign_key_constraint_on: follower_id
+    - name: following
+      using:
+        foreign_key_constraint_on: following_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          follower_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - follower_id
+          - following_id
+    - role: user
+      permission:
+        check:
+          follower_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - follower_id
+          - following_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - follower_id
+          - following_id
+          - created_at
+          - id
+        filter: {}
+      comment: ""
+    - role: minion
+      permission:
+        columns:
+          - follower_id
+          - following_id
+          - created_at
+          - id
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - follower_id
+          - following_id
+          - created_at
+          - id
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - follower_id
+          - following_id
+          - created_at
+          - id
+        filter: {}
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          follower_id:
+            _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          follower_id:
+            _eq: X-Hasura-User-Id
+  event_triggers:
+    - name: new_user_follower_notification
+      definition:
+        enable_manual: true
+        insert:
+          columns: '*'
+      retry_conf:
+        interval_sec: 30
+        num_retries: 2
+        timeout_sec: 60
+      webhook: '{{CATALOG_NOTIFICATIONS_URL}}/c2/newfollower/notify'
+      headers:
+        - name: Authorization
+          value_from_env: CATALOG_NOTIFICATIONS_BEARER_HEADER_VALUE
+- table:
+    name: foreign_cosign_token_purchases
+    schema: public
+  object_relationships:
+    - name: collector
+      using:
+        manual_configuration:
+          column_mapping:
+            recipient: id
+          insertion_order: null
+          remote_table:
+            name: users
+            schema: public
+    - name: track
+      using:
+        manual_configuration:
+          column_mapping:
+            l1_token_address: contract_address
+            l1_token_id: nft_id
+          insertion_order: null
+          remote_table:
+            name: tracks
+            schema: public
+- table:
+    name: foreign_cr_album_purchases
+    schema: public
+  object_relationships:
+    - name: collector
+      using:
+        manual_configuration:
+          column_mapping:
+            recipient: id
+          insertion_order: null
+          remote_table:
+            name: users
+            schema: public
+    - name: release
+      using:
+        manual_configuration:
+          column_mapping:
+            album_id: album_id
+            chain_id: chain_id
+          insertion_order: null
+          remote_table:
+            name: releases
+            schema: public
+- table:
+    name: foreign_cr_token_purchases
+    schema: public
+  object_relationships:
+    - name: collector
+      using:
+        manual_configuration:
+          column_mapping:
+            recipient: id
+          insertion_order: null
+          remote_table:
+            name: users
+            schema: public
+    - name: track
+      using:
+        manual_configuration:
+          column_mapping:
+            chain_id: chain_id
+            contract_address: contract_address
+            token_id: nft_id
+          insertion_order: null
+          remote_table:
+            name: tracks
+            schema: public
+- table:
+    name: link_types
+    schema: public
+  is_enum: true
+- table:
+    name: links
+    schema: public
+  object_relationships:
+    - name: link_types_enum
+      using:
+        foreign_key_constraint_on: type
+    - name: user
+      using:
+        foreign_key_constraint_on: user_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - type
+          - url
+          - user_id
+    - role: user
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - type
+          - url
+          - user_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - id
+          - type
+          - url
+          - user_id
+        filter: {}
+    - role: minion
+      permission:
+        columns:
+          - type
+          - url
+          - user_id
+          - id
+        filter: {}
+    - role: self
+      permission:
+        columns:
+          - id
+          - type
+          - url
+          - user_id
+        filter: {}
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - type
+          - url
+          - user_id
+          - id
+        filter: {}
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - type
+          - url
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check: null
+    - role: user
+      permission:
+        columns:
+          - type
+          - url
+          - user_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+- table:
+    name: payment_methods
+    schema: public
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - value
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - value
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - value
+        filter: {}
+      comment: ""
+- table:
+    name: playlist_types
+    schema: public
+  is_enum: true
+- table:
+    name: playlists
+    schema: public
+  object_relationships:
+    - name: creator
+      using:
+        foreign_key_constraint_on: creator_id
+    - name: playlist_type
+      using:
+        foreign_key_constraint_on: type
+  array_relationships:
+    - name: tracks
+      using:
+        foreign_key_constraint_on:
+          column: playlist_id
+          table:
+            name: playlists_tracks
+            schema: public
+    - name: users
+      using:
+        foreign_key_constraint_on:
+          column: playlist_id
+          table:
+            name: playlists_users
+            schema: public
+  computed_fields:
+    - name: duration
+      definition:
+        function:
+          name: compute_playlist_duration
+          schema: public
+      comment: Sum of the duration (in seconds) of all tracks in the playlist
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - creator_id
+          - description
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - slug
+          - title
+          - type
+    - role: user
+      permission:
+        check:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - creator_id
+          - description
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - slug
+          - title
+          - type
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - created_at
+          - creator_id
+          - description
+          - id
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - slug
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        computed_fields:
+          - duration
+        filter:
+          isPrivate:
+            _eq: false
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - created_at
+          - creator_id
+          - description
+          - id
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - slug
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        computed_fields:
+          - duration
+        filter:
+          _or:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - isPrivate:
+                _eq: false
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - created_at
+          - creator_id
+          - description
+          - id
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - slug
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        computed_fields:
+          - duration
+        filter:
+          _or:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - isPrivate:
+                _eq: false
+        allow_aggregations: true
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - description
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - title
+          - tracks_updated_at
+          - type
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        check: null
+    - role: user
+      permission:
+        columns:
+          - description
+          - ipfs_hash_background
+          - ipfs_hash_cover_img
+          - isPrivate
+          - title
+          - tracks_updated_at
+          - type
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        check: null
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+- table:
+    name: playlists_tracks
+    schema: public
+  object_relationships:
+    - name: playlist
+      using:
+        foreign_key_constraint_on: playlist_id
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _or:
+            - playlist:
+                users:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+            - playlist:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        columns:
+          - order
+          - playlist_id
+          - track_id
+    - role: user
+      permission:
+        check:
+          _or:
+            - playlist:
+                users:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+            - playlist:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        columns:
+          - order
+          - playlist_id
+          - track_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - order
+          - id
+          - playlist_id
+          - track_id
+        filter:
+          playlist:
+            isPrivate:
+              _eq: false
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - id
+          - order
+          - playlist_id
+          - track_id
+        filter:
+          _or:
+            - playlist:
+                isPrivate:
+                  _eq: false
+            - playlist:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - id
+          - order
+          - playlist_id
+          - track_id
+        filter:
+          _or:
+            - playlist:
+                isPrivate:
+                  _eq: false
+            - playlist:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - order
+          - playlist_id
+          - track_id
+        filter:
+          playlist:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: {}
+    - role: user
+      permission:
+        columns:
+          - order
+          - playlist_id
+          - track_id
+        filter:
+          playlist:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: {}
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          playlist:
+            creator_id:
+              _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          playlist:
+            creator_id:
+              _eq: X-Hasura-User-Id
+- table:
+    name: playlists_users
+    schema: public
+  object_relationships:
+    - name: playlist
+      using:
+        foreign_key_constraint_on: playlist_id
+    - name: user
+      using:
+        foreign_key_constraint_on: user_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _or:
+            - playlist:
+                isPrivate:
+                  _eq: false
+            - playlist:
+                users:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+            - playlist:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        columns:
+          - playlist_id
+          - user_id
+    - role: user
+      permission:
+        check:
+          _or:
+            - playlist:
+                isPrivate:
+                  _eq: false
+            - playlist:
+                users:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+            - playlist:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        columns:
+          - playlist_id
+          - user_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - id
+          - playlist_id
+          - user_id
+        filter:
+          playlist:
+            isPrivate:
+              _eq: false
+    - role: self
+      permission:
+        columns:
+          - id
+          - playlist_id
+          - user_id
+        filter:
+          _or:
+            - playlist:
+                isPrivate:
+                  _eq: false
+            - playlist:
+                users:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        columns:
+          - id
+          - playlist_id
+          - user_id
+        filter:
+          _or:
+            - playlist:
+                isPrivate:
+                  _eq: false
+            - playlist:
+                users:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+- table:
+    name: release_album_ids
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+  remote_relationships:
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - chain_id
+            - contract_address
+            - album_id
+          remote_field:
+            cr_album:
+              arguments:
+                where:
+                  album_id:
+                    _eq: $album_id
+                  chain_id:
+                    _eq: $chain_id
+                  contract_address:
+                    _eq: $contract_address
+          remote_schema: squidward
+      name: cr_album
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - album_id
+          - chain_id
+          - contract_address
+          - release_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - album_id
+          - chain_id
+          - contract_address
+          - release_id
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - album_id
+          - chain_id
+          - contract_address
+          - created_at
+          - release_id
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - album_id
+          - chain_id
+          - contract_address
+          - created_at
+          - release_id
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - album_id
+          - chain_id
+          - contract_address
+          - created_at
+          - release_id
+        filter: {}
+      comment: ""
+- table:
+    name: release_collaborators
+    schema: public
+  object_relationships:
+    - name: collaborator_type
+      using:
+        foreign_key_constraint_on: type
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+    - name: user
+      using:
+        foreign_key_constraint_on: collaborator_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - collaborator_id
+          - release_id
+          - type
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - collaborator_id
+          - release_id
+          - type
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - collaborator_id
+          - id
+          - release_id
+          - type
+        filter:
+          release:
+            is_hidden_by_catalog:
+              _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - collaborator_id
+          - id
+          - release_id
+          - type
+        filter:
+          _or:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+            - release:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - collaborator_id
+          - id
+          - release_id
+          - type
+        filter:
+          _or:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+            - release:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - type
+        filter:
+          _or:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - type
+        filter:
+          _or:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          _or:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          _or:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - collaborator_id:
+                _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: release_tags
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+    - name: tag
+      using:
+        foreign_key_constraint_on: tag_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - release_id
+          - tag_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - release_id
+          - tag_id
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - release_id
+          - tag_id
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - release_id
+          - tag_id
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - release_id
+          - tag_id
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - release_id
+          - tag_id
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - release_id
+          - tag_id
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: release_tracks
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - nonce
+          - order
+          - release_id
+          - track_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - release:
+                    creator:
+                      isArtist:
+                        _eq: true
+                - release:
+                    creator:
+                      is_label:
+                        _eq: true
+        columns:
+          - nonce
+          - order
+          - release_id
+          - track_id
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - id
+          - nonce
+          - order
+          - release_id
+          - track_id
+        filter:
+          _and:
+            - release:
+                is_hidden_by_artist:
+                  _eq: false
+            - release:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - id
+          - nonce
+          - order
+          - release_id
+          - track_id
+        filter:
+          _or:
+            - _and:
+                - release:
+                    is_hidden_by_artist:
+                      _eq: false
+                - release:
+                    is_hidden_by_catalog:
+                      _eq: false
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - id
+          - nonce
+          - order
+          - release_id
+          - track_id
+        filter:
+          _or:
+            - _and:
+                - release:
+                    is_hidden_by_artist:
+                      _eq: false
+                - release:
+                    is_hidden_by_catalog:
+                      _eq: false
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - nonce
+          - order
+          - release_id
+          - track_id
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - nonce
+          - order
+          - release_id
+          - track_id
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - release:
+                creator_id:
+                  _eq: X-Hasura-User-Id
+            - release:
+                creator:
+                  isArtist:
+                    _eq: true
+        check: {}
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: release_types
+    schema: public
+  is_enum: true
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - description
+          - value
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - description
+          - value
+        filter: {}
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - description
+          - value
+        filter: {}
+      comment: ""
+- table:
+    name: releases
+    schema: public
+  object_relationships:
+    - name: creator
+      using:
+        foreign_key_constraint_on: creator_id
+    - name: release_genre
+      using:
+        manual_configuration:
+          column_mapping:
+            genre: id
+          insertion_order: null
+          remote_table:
+            name: tags
+            schema: public
+    - name: release_type
+      using:
+        manual_configuration:
+          column_mapping:
+            type: value
+          insertion_order: null
+          remote_table:
+            name: release_types
+            schema: public
+    - name: splits
+      using:
+        manual_configuration:
+          column_mapping:
+            payout_address: split_address
+          insertion_order: null
+          remote_table:
+            name: splits_creation
+            schema: public
+  array_relationships:
+    - name: album_mint_configurations
+      using:
+        foreign_key_constraint_on:
+          column: release_id
+          table:
+            name: album_mint_configurations
+            schema: public
+    - name: purchases
+      using:
+        manual_configuration:
+          column_mapping:
+            album_id: album_id
+            chain_id: chain_id
+          insertion_order: null
+          remote_table:
+            name: foreign_cr_album_purchases
+            schema: public
+    - name: release_album_ids
+      using:
+        foreign_key_constraint_on:
+          column: release_id
+          table:
+            name: release_album_ids
+            schema: public
+    - name: release_collaborators
+      using:
+        foreign_key_constraint_on:
+          column: release_id
+          table:
+            name: release_collaborators
+            schema: public
+    - name: tags
+      using:
+        foreign_key_constraint_on:
+          column: release_id
+          table:
+            name: release_tags
+            schema: public
+    - name: tracks
+      using:
+        foreign_key_constraint_on:
+          column: release_id
+          table:
+            name: release_tracks
+            schema: public
+    - name: update_album_artist_payout_addresses
+      using:
+        foreign_key_constraint_on:
+          column: release_id
+          table:
+            name: update_album_artist_payout_address
+            schema: public
+  computed_fields:
+    - name: collectors
+      definition:
+        function:
+          name: get_release_collectors
+          schema: public
+      comment: get users who have collected the release
+    - name: contract_address
+      definition:
+        function:
+          name: get_cr_contract_address_for_release
+          schema: public
+        session_argument: hasura_session
+      comment: get crc for release
+    - name: duration
+      definition:
+        function:
+          name: compute_release_duration
+          schema: public
+      comment: Returns total duration (in seconds) of all tracks in the release
+    - name: is_live
+      definition:
+        function:
+          name: is_release_live
+          schema: public
+        session_argument: hasura_session
+      comment: returns whether release_date is before now
+  remote_relationships:
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - contract_address
+            - album_id
+          remote_field:
+            cr_album:
+              arguments:
+                where:
+                  album_id:
+                    _eq: $album_id
+                  contract_address:
+                    _eq: $contract_address
+          remote_schema: squidward
+      name: cr_album
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - creator:
+                    isArtist:
+                      _eq: true
+                - creator:
+                    is_label:
+                      _eq: true
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - chain_id
+          - creator_id
+          - description
+          - genre
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - private_url
+          - publish_date
+          - release_date
+          - short_url
+          - theme
+          - title
+          - type
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - creator_id:
+                _eq: X-Hasura-User-Id
+            - _or:
+                - creator:
+                    isArtist:
+                      _eq: true
+                - creator:
+                    is_label:
+                      _eq: true
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - chain_id
+          - creator_id
+          - description
+          - genre
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - private_url
+          - release_date
+          - short_url
+          - theme
+          - title
+          - type
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - chain_id
+          - created_at
+          - creator_id
+          - description
+          - genre
+          - id
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - publish_date
+          - release_date
+          - short_url
+          - theme
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        computed_fields:
+          - contract_address
+          - duration
+          - is_live
+        filter:
+          _and:
+            - deleted_at:
+                _is_null: true
+            - release_date:
+                _lte: now()
+            - is_hidden_by_artist:
+                _eq: false
+            - is_hidden_by_catalog:
+                _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - chain_id
+          - created_at
+          - creator_id
+          - description
+          - genre
+          - id
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - private_url
+          - publish_date
+          - release_date
+          - short_url
+          - theme
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        computed_fields:
+          - contract_address
+          - duration
+          - is_live
+        filter:
+          _and:
+            - deleted_at:
+                _is_null: true
+            - _or:
+                - creator_id:
+                    _eq: X-Hasura-User-Id
+                - _and:
+                    - release_date:
+                        _lte: now()
+                    - is_hidden_by_artist:
+                        _eq: false
+                    - is_hidden_by_catalog:
+                        _eq: false
+                - collectors:
+                    id:
+                      _eq: X-Hasura-User-Id
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - chain_id
+          - created_at
+          - creator_id
+          - description
+          - genre
+          - id
+          - is_hidden_by_artist
+          - is_hidden_by_catalog
+          - label
+          - payout_address
+          - price
+          - private_url
+          - publish_date
+          - release_date
+          - short_url
+          - theme
+          - title
+          - tracks_updated_at
+          - type
+          - updated_at
+        computed_fields:
+          - contract_address
+          - duration
+          - is_live
+        filter:
+          _and:
+            - deleted_at:
+                _is_null: true
+            - _or:
+                - creator_id:
+                    _eq: X-Hasura-User-Id
+                - _and:
+                    - release_date:
+                        _lte: now()
+                    - is_hidden_by_artist:
+                        _eq: false
+                    - is_hidden_by_catalog:
+                        _eq: false
+                - collectors:
+                    id:
+                      _eq: X-Hasura-User-Id
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - deleted_at
+          - description
+          - genre
+          - is_hidden_by_artist
+          - label
+          - payout_address
+          - price
+          - private_url
+          - publish_date
+          - release_date
+          - short_url
+          - theme
+          - title
+          - type
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - album_id
+          - artwork_uri
+          - background_uri
+          - deleted_at
+          - description
+          - genre
+          - is_hidden_by_artist
+          - label
+          - payout_address
+          - price
+          - private_url
+          - publish_date
+          - release_date
+          - short_url
+          - theme
+          - title
+          - type
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          creator_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+  event_triggers:
+    - name: cr_new_release_collaborator_notification
+      definition:
+        enable_manual: true
+        insert:
+          columns: '*'
+      retry_conf:
+        interval_sec: 30
+        num_retries: 2
+        timeout_sec: 60
+      webhook: '{{CATALOG_NOTIFICATIONS_URL}}/c2/collaboratoradded/email'
+      headers:
+        - name: Authorization
+          value_from_env: CATALOG_NOTIFICATIONS_BEARER_HEADER_VALUE
+      request_transform:
+        body:
+          action: transform
+          template: |-
+            {
+              "event": {
+                "op": {{$body.event.op}},
+                "data": {
+                  "old": {{$body.event.data.old}},
+                  "new": {
+                    "chain_id": {{$body.event.data.new.chain_id}},
+                    "genre": {{$body.event.data.new.genre}},
+                    "deleted_at": {{$body.event.data.new.deleted_at}},
+                    "type": {{$body.event.data.new.type}},
+                    "tracks_updated_at": {{ $body.event.data.new.tracks_updated_at}},
+                    "payout_address": {{ $body.event.data.new.payout_address}},
+                    "created_at": {{ $body.event.data.new.created_at}},
+                    "creator_id": {{ $body.event.data.new.creator_id}},
+                    "is_hidden_by_artist": {{ $body.event.data.new.is_hidden_by_artist}},
+                    "updated_at": {{ $body.event.data.new.updated_at}},
+                    "album_id": {{ $body.event.data.new.album_id}},
+                    "publish_date": {{ $body.event.data.new.publish_date}},
+                    "price": {{ $body.event.data.new.price}},
+                    "title": {{ $body.event.data.new.title}},
+                    "short_url": {{ $body.event.data.new.short_url}},
+                    "is_hidden_by_catalog": {{ $body.event.data.new.is_hidden_by_catalog}},
+                    "label": {{ $body.event.data.new.label}},
+                    "id": {{ $body.event.data.new.id}},
+                    "private_url": {{ $body.event.data.new.private_url}},
+                    "release_date": {{ $body.event.data.new.release_date}},
+                    "artwork_uri": {{ $body.event.data.new.artwork_uri}}
+                  }
+                },
+                "trace_context": {
+                  "trace_id": {{ $body.event.trace_context.trace_id}},
+                  "span_id": {{ $body.event.trace_context.span_id}}
+                }
+              },
+              "created_at": {{ $body.created_at}},
+              "id": {{ $body.id}},
+              "delivery_info": {
+                "max_retries": {{ $body.delivery_info.max_retries}},
+                "current_retry": {{ $body.delivery_info.current_retry}}
+              },
+              "trigger": {
+                "name": {{ $body.trigger.name}}
+              },
+              "table": {
+                "schema": {{ $body.table.schema}},
+                "name": {{ $body.table.name}}
+              }
+            }
+        template_engine: Kriti
+        version: 2
+- table:
+    name: splits_creation
+    schema: public
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          owner:
+            _eq: X-Hasura-User-Id
+        columns:
+          - chain_id
+          - creator
+          - owner
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+      comment: ""
+    - role: user
+      permission:
+        check:
+          owner:
+            _eq: X-Hasura-User-Id
+        columns:
+          - chain_id
+          - creator
+          - owner
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - chain_id
+          - created_at
+          - creator
+          - owner
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+        filter: {}
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - chain_id
+          - created_at
+          - creator
+          - owner
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+        filter: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - chain_id
+          - created_at
+          - creator
+          - owner
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+        filter: {}
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+        filter:
+          owner:
+            _eq: X-Hasura-User-Id
+        check: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - salt
+          - split
+          - split_address
+          - transaction_hash
+        filter:
+          owner:
+            _eq: X-Hasura-User-Id
+        check: {}
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          owner:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          owner:
+            _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: tags
+    schema: public
+  array_relationships:
+    - name: release_genres
+      using:
+        manual_configuration:
+          column_mapping:
+            id: genre
+          insertion_order: null
+          remote_table:
+            name: releases
+            schema: public
+    - name: releases
+      using:
+        manual_configuration:
+          column_mapping:
+            id: tag_id
+          insertion_order: null
+          remote_table:
+            name: release_tags
+            schema: public
+    - name: tracks
+      using:
+        foreign_key_constraint_on:
+          column: tag_id
+          table:
+            name: tracks_tags
+            schema: public
+  insert_permissions:
+    - role: self
+      permission:
+        check: {}
+        columns: []
+    - role: user
+      permission:
+        check: {}
+        columns: []
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - name
+          - id
+        filter: {}
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - name
+          - id
+        filter: {}
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - name
+          - id
+        filter: {}
+        allow_aggregations: true
+  update_permissions:
+    - role: self
+      permission:
+        columns: []
+        filter: {}
+        check: {}
+    - role: user
+      permission:
+        columns: []
+        filter: {}
+        check: {}
+- table:
+    name: track_signatures
+    schema: public
+  object_relationships:
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - track:
+                    artist:
+                      is_label:
+                        _eq: true
+                - track:
+                    artist:
+                      isArtist:
+                        _eq: true
+        columns:
+          - signature
+          - signed_token_data
+          - track_id
+          - transaction_hash
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - _or:
+                - track:
+                    artist:
+                      is_label:
+                        _eq: true
+                - track:
+                    artist:
+                      isArtist:
+                        _eq: true
+        columns:
+          - signature
+          - signed_token_data
+          - track_id
+          - transaction_hash
+      comment: ""
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - created_at
+          - signature
+          - signed_token_data
+          - track_id
+          - transaction_hash
+          - updated_at
+        filter:
+          track:
+            is_hidden_by_catalog:
+              _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: self
+      permission:
+        columns:
+          - created_at
+          - signature
+          - signed_token_data
+          - track_id
+          - transaction_hash
+          - updated_at
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - created_at
+          - signature
+          - signed_token_data
+          - track_id
+          - transaction_hash
+          - updated_at
+        filter:
+          _or:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                is_hidden_by_catalog:
+                  _eq: false
+        allow_aggregations: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - signature
+          - signed_token_data
+          - transaction_hash
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                is_hidden_by_catalog:
+                  _eq: false
+            - _or:
+                - track:
+                    artist:
+                      is_label:
+                        _eq: true
+                - track:
+                    artist:
+                      isArtist:
+                        _eq: true
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - signature
+          - signed_token_data
+          - transaction_hash
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                is_hidden_by_catalog:
+                  _eq: false
+            - _or:
+                - track:
+                    artist:
+                      is_label:
+                        _eq: true
+                - track:
+                    artist:
+                      isArtist:
+                        _eq: true
+        check: null
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+      comment: ""
+- table:
+    name: tracks
+    schema: public
+  object_relationships:
+    - name: artist
+      using:
+        foreign_key_constraint_on: artist_id
+    - name: splits
+      using:
+        manual_configuration:
+          column_mapping:
+            payout_address: split_address
+          insertion_order: null
+          remote_table:
+            name: splits_creation
+            schema: public
+  array_relationships:
+    - name: bookmarks
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: bookmarks
+            schema: public
+    - name: collaborators
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: collaborators
+            schema: public
+    - name: playlists_tracks
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: playlists_tracks
+            schema: public
+    - name: release_tracks
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: release_tracks
+            schema: public
+    - name: tags
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: tracks_tags
+            schema: public
+    - name: track_signatures
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: track_signatures
+            schema: public
+    - name: update_token_artist_payout_addresses
+      using:
+        foreign_key_constraint_on:
+          column: track_id
+          table:
+            name: update_token_artist_payout_address
+            schema: public
+  computed_fields:
+    - name: collectors
+      definition:
+        function:
+          name: get_track_collectors
+          schema: public
+      comment: get track collectors from cosign or cr
+    - name: release
+      definition:
+        function:
+          name: get_release_for_track
+          schema: public
+        session_argument: hasura_session
+      comment: return release for a track
+  remote_relationships:
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - chain_id
+            - archived_album_id
+            - contract_address
+          remote_field:
+            cr_album:
+              arguments:
+                where:
+                  album_id:
+                    _eq: $archived_album_id
+                  chain_id:
+                    _eq: $chain_id
+                  contract_address:
+                    _eq: $contract_address
+          remote_schema: squidward
+      name: cr_album_archived
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - chain_id
+            - nft_id
+            - contract_address
+          remote_field:
+            cr_token:
+              arguments:
+                where:
+                  chain_id:
+                    _eq: $chain_id
+                  contract_address:
+                    _eq: $contract_address
+                  token_id:
+                    _eq: $nft_id
+          remote_schema: squidward
+      name: cr_token
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - nft_id
+            - contract_address
+          remote_field:
+            token:
+              arguments:
+                where:
+                  token_contract:
+                    _eq: $contract_address
+                  token_index:
+                    _eq: $nft_id
+          remote_schema: squidward
+      name: token
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - contract_address
+          - created_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+          - track_number
+          - updated_at
+          - version
+    - role: user
+      permission:
+        check:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - contract_address
+          - created_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+          - track_number
+          - updated_at
+          - version
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - archived_album_id
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - contract_address
+          - created_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+          - track_number
+          - updated_at
+          - version
+        filter:
+          is_hidden_by_catalog:
+            _eq: false
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - archived_album_id
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - contract_address
+          - created_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_hidden_by_catalog
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+          - track_number
+          - updated_at
+          - version
+        filter:
+          _or:
+            - artist_id:
+                _eq: X-Hasura-User-Id
+            - is_hidden_by_catalog:
+                _eq: false
+            - collectors:
+                id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - archived_album_id
+          - artist_fee
+          - artist_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - chain_id
+          - contract_address
+          - created_at
+          - description
+          - duration
+          - id
+          - ipfs_hash_artwork
+          - ipfs_hash_audio
+          - ipfs_hash_lossy_artwork
+          - ipfs_hash_lossy_audio
+          - ipfs_hash_metadata
+          - is_hidden_by_catalog
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_id
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - project_notes
+          - project_title
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+          - track_number
+          - updated_at
+          - version
+        filter:
+          _or:
+            - artist_id:
+                _eq: X-Hasura-User-Id
+            - is_hidden_by_catalog:
+                _eq: false
+            - collectors:
+                id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - archived_album_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - description
+          - duration
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+        filter:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        check: null
+    - role: user
+      permission:
+        columns:
+          - archived_album_id
+          - arweave_tx_id_artwork
+          - arweave_tx_id_compressed_audio
+          - arweave_tx_id_lossless_audio
+          - arweave_tx_id_metadata
+          - bpm
+          - description
+          - duration
+          - is_playable
+          - mime_type
+          - nft_content_hash
+          - nft_metadata_hash
+          - opted_out_of_cosigns
+          - payout_address
+          - price
+          - private
+          - publish_date
+          - release_date
+          - short_url
+          - slug
+          - title
+        filter:
+          artist_id:
+            _eq: X-Hasura-User-Id
+        check: null
+- table:
+    name: tracks_artists
+    schema: public
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - artist_handle
+          - artist_id
+          - artist_name
+          - artist_picture
+          - ipfs_hash_lossy_artwork
+          - title
+          - track_id
+        filter: {}
+    - role: minion
+      permission:
+        columns:
+          - artist_handle
+          - artist_id
+          - artist_name
+          - artist_picture
+          - ipfs_hash_lossy_artwork
+          - title
+          - track_id
+        filter: {}
+    - role: self
+      permission:
+        columns:
+          - artist_handle
+          - artist_id
+          - artist_name
+          - artist_picture
+          - ipfs_hash_lossy_artwork
+          - title
+          - track_id
+        filter: {}
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - artist_handle
+          - artist_id
+          - artist_name
+          - artist_picture
+          - ipfs_hash_lossy_artwork
+          - title
+          - track_id
+        filter: {}
+- table:
+    name: tracks_tags
+    schema: public
+  object_relationships:
+    - name: tag
+      using:
+        foreign_key_constraint_on: tag_id
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          track:
+            artist_id:
+              _eq: X-Hasura-User-Id
+        columns:
+          - tag_id
+          - track_id
+    - role: user
+      permission:
+        check:
+          track:
+            artist_id:
+              _eq: X-Hasura-User-Id
+        columns:
+          - tag_id
+          - track_id
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - track_id
+          - tag_id
+        filter: {}
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - track_id
+          - tag_id
+        filter: {}
+    - role: user
+      permission:
+        columns:
+          - tag_id
+          - track_id
+        filter: {}
+        allow_aggregations: true
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - tag_id
+          - track_id
+        filter:
+          track:
+            artist_id:
+              _eq: X-Hasura-User-Id
+        check: null
+    - role: user
+      permission:
+        columns:
+          - tag_id
+          - track_id
+        filter:
+          track:
+            artist_id:
+              _eq: X-Hasura-User-Id
+        check: null
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          track:
+            artist_id:
+              _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          track:
+            artist_id:
+              _eq: X-Hasura-User-Id
+- table:
+    name: update_album_artist_payout_address
+    schema: public
+  object_relationships:
+    - name: release
+      using:
+        foreign_key_constraint_on: release_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        columns:
+          - encoded_data
+          - nonce
+          - release_id
+          - signature
+          - transaction_hash
+      comment: ""
+    - role: user
+      permission:
+        check:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        columns:
+          - encoded_data
+          - nonce
+          - release_id
+          - signature
+          - transaction_hash
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - release_id
+          - signature
+          - transaction_hash
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - release_id
+          - signature
+          - transaction_hash
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - transaction_hash
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - transaction_hash
+        filter:
+          release:
+            creator_id:
+              _eq: X-Hasura-User-Id
+        check: null
+      comment: ""
+- table:
+    name: update_token_artist_payout_address
+    schema: public
+  object_relationships:
+    - name: track
+      using:
+        foreign_key_constraint_on: track_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - track_id
+          - transaction_hash
+      comment: ""
+    - role: user
+      permission:
+        check:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - track_id
+          - transaction_hash
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - track_id
+          - transaction_hash
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - track_id
+          - transaction_hash
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - transaction_hash
+        filter:
+          _and:
+            - track:
+                artist_id:
+                  _eq: X-Hasura-User-Id
+            - track:
+                artist:
+                  isArtist:
+                    _eq: true
+        check: null
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - encoded_data
+          - nonce
+          - signature
+          - transaction_hash
+        filter: {}
+        check: null
+      comment: ""
+- table:
+    name: user_payment_methods
+    schema: public
+  object_relationships:
+    - name: user
+      using:
+        foreign_key_constraint_on: user_id
+  insert_permissions:
+    - role: self
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - paypal_customer_id
+          - default_payment_method
+          - user_id
+          - paypal_vault_id
+      comment: ""
+    - role: user
+      permission:
+        check:
+          user_id:
+            _eq: X-Hasura-User-Id
+        columns:
+          - paypal_customer_id
+          - default_payment_method
+          - user_id
+          - paypal_vault_id
+      comment: ""
+  select_permissions:
+    - role: self
+      permission:
+        columns:
+          - paypal_customer_id
+          - default_payment_method
+          - user_id
+          - paypal_vault_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - paypal_customer_id
+          - default_payment_method
+          - user_id
+          - paypal_vault_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+  update_permissions:
+    - role: self
+      permission:
+        columns:
+          - paypal_customer_id
+          - default_payment_method
+          - paypal_vault_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check: {}
+      comment: ""
+    - role: user
+      permission:
+        columns:
+          - paypal_customer_id
+          - default_payment_method
+          - paypal_vault_id
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+        check: {}
+      comment: ""
+  delete_permissions:
+    - role: self
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+    - role: user
+      permission:
+        filter:
+          user_id:
+            _eq: X-Hasura-User-Id
+      comment: ""
+- table:
+    name: users
+    schema: public
+  configuration:
+    column_config: {}
+    custom_column_names: {}
+    custom_root_fields:
+      select: catalog_users
+  object_relationships:
+    - name: invited_by_user
+      using:
+        foreign_key_constraint_on: invited_by
+  array_relationships:
+    - name: bookmarks
+      using:
+        foreign_key_constraint_on:
+          column: user_id
+          table:
+            name: bookmarks
+            schema: public
+    - name: catalog
+      using:
+        foreign_key_constraint_on:
+          column: artist_id
+          table:
+            name: tracks
+            schema: public
+    - name: cr_contracts
+      using:
+        foreign_key_constraint_on:
+          column: user_id
+          table:
+            name: cr_contracts
+            schema: public
+    - name: email_subscribers
+      using:
+        foreign_key_constraint_on:
+          column: subscribing_id
+          table:
+            name: email_subscriptions
+            schema: public
+    - name: email_subscriptions
+      using:
+        foreign_key_constraint_on:
+          column: subscriber_id
+          table:
+            name: email_subscriptions
+            schema: public
+    - name: followers
+      using:
+        foreign_key_constraint_on:
+          column: following_id
+          table:
+            name: follows
+            schema: public
+    - name: following
+      using:
+        foreign_key_constraint_on:
+          column: follower_id
+          table:
+            name: follows
+            schema: public
+    - name: links
+      using:
+        foreign_key_constraint_on:
+          column: user_id
+          table:
+            name: links
+            schema: public
+    - name: playlists
+      using:
+        foreign_key_constraint_on:
+          column: creator_id
+          table:
+            name: playlists
+            schema: public
+    - name: playlists_users
+      using:
+        foreign_key_constraint_on:
+          column: user_id
+          table:
+            name: playlists_users
+            schema: public
+    - name: releases
+      using:
+        foreign_key_constraint_on:
+          column: creator_id
+          table:
+            name: releases
+            schema: public
+    - name: user_payment_methods
+      using:
+        foreign_key_constraint_on:
+          column: user_id
+          table:
+            name: user_payment_methods
+            schema: public
+    - name: users_invited
+      using:
+        foreign_key_constraint_on:
+          column: invited_by
+          table:
+            name: users
+            schema: public
+  computed_fields:
+    - name: collaborators
+      definition:
+        function:
+          name: all_collaborators
+          schema: public
+        session_argument: hasura_session
+    - name: latest_live_publish_date_dev
+      definition:
+        function:
+          name: get_latest_live_publish_date_dev
+          schema: public
+      comment: Returns the most recent publicly visible base sepolia release.publish_date for users
+    - name: latest_live_publish_date_prod
+      definition:
+        function:
+          name: get_latest_live_publish_date_prod
+          schema: public
+      comment: Returns the most recent publicly visible base mainnet release.publish_date for users
+  remote_relationships:
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - id
+          remote_field:
+            cosign_token_purchased:
+              arguments:
+                where:
+                  recipient:
+                    _ilike: $id
+          remote_schema: squidward
+      name: owned_cosign_tokens
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - id
+          remote_field:
+            cr_album_purchased:
+              arguments:
+                where:
+                  recipient:
+                    _ilike: $id
+          remote_schema: squidward
+      name: owned_cr_albums
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - id
+          remote_field:
+            cr_token_purchased:
+              arguments:
+                where:
+                  recipient:
+                    _ilike: $id
+          remote_schema: squidward
+      name: owned_cr_tokens
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - id
+          remote_field:
+            token:
+              arguments:
+                where:
+                  owner:
+                    _ilike: $id
+          remote_schema: squidward
+      name: owned_tokens
+    - definition:
+        to_remote_schema:
+          lhs_fields:
+            - id
+          remote_field:
+            token_aggregate:
+              arguments:
+                where:
+                  owner:
+                    _ilike: $id
+              field:
+                aggregate:
+                  arguments: {}
+                  field:
+                    count:
+                      arguments: {}
+          remote_schema: squidward
+      name: owned_tokens_count
+  insert_permissions:
+    - role: minion
+      permission:
+        check: {}
+        columns:
+          - background_uri
+          - created_at
+          - description
+          - email
+          - handle
+          - id
+          - isArtist
+          - isCurator
+          - isEmailVerified
+          - name
+          - picture_uri
+          - playback_limit
+          - updated_at
+    - role: self
+      permission:
+        check: {}
+        columns:
+          - accepts_system_emails
+          - background_uri
+          - description
+          - email
+          - handle
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - referral_code
+          - release_published_emails_enabled
+    - role: user
+      permission:
+        check: {}
+        columns:
+          - accepts_system_emails
+          - background_uri
+          - description
+          - email
+          - handle
+          - is_label
+          - is_onboarded
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - referral_code
+          - release_published_emails_enabled
+  select_permissions:
+    - role: anonymous
+      permission:
+        columns:
+          - accepted_tos
+          - accepts_system_emails
+          - background_uri
+          - created_at
+          - description
+          - handle
+          - id
+          - invited_by
+          - isAdmin
+          - isArtist
+          - isCurator
+          - isEmailVerified
+          - is_c2_artist
+          - is_dev
+          - is_label
+          - is_onboarded
+          - lazy_referral_rewards_enabled
+          - name
+          - picture_uri
+          - playback_limit
+          - referral_code
+          - updated_at
+        computed_fields:
+          - latest_live_publish_date_dev
+          - latest_live_publish_date_prod
+        filter: {}
+        allow_aggregations: true
+    - role: minion
+      permission:
+        columns:
+          - accepted_tos
+          - accepts_system_emails
+          - background_uri
+          - created_at
+          - description
+          - email
+          - handle
+          - id
+          - invited_by
+          - isAdmin
+          - isArtist
+          - isCurator
+          - isEmailVerified
+          - is_c2_artist
+          - is_label
+          - is_onboarded
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - release_published_emails_enabled
+          - updated_at
+        computed_fields:
+          - latest_live_publish_date_dev
+          - latest_live_publish_date_prod
+        filter: {}
+        allow_aggregations: true
+    - role: self
+      permission:
+        columns:
+          - accepted_tos
+          - accepts_system_emails
+          - background_uri
+          - created_at
+          - description
+          - email
+          - handle
+          - id
+          - invited_by
+          - isAdmin
+          - isArtist
+          - isCurator
+          - isEmailVerified
+          - is_c2_artist
+          - is_dev
+          - is_label
+          - is_onboarded
+          - is_onboarded_to_referral_rewards
+          - lazy_referral_rewards_enabled
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - referral_code
+          - referral_emails_enabled
+          - release_published_emails_enabled
+          - updated_at
+          - viewed_withdraw_info_dialog
+        computed_fields:
+          - latest_live_publish_date_dev
+          - latest_live_publish_date_prod
+        filter:
+          _or:
+            - id:
+                _eq: X-Hasura-User-Id
+            - email_subscriptions:
+                subscribing_id:
+                  _eq: X-Hasura-User-Id
+        allow_aggregations: true
+    - role: user
+      permission:
+        columns:
+          - accepted_tos
+          - accepts_system_emails
+          - background_uri
+          - created_at
+          - description
+          - handle
+          - id
+          - invited_by
+          - isAdmin
+          - isArtist
+          - isCurator
+          - isEmailVerified
+          - is_c2_artist
+          - is_dev
+          - is_label
+          - is_onboarded
+          - is_onboarded_to_referral_rewards
+          - lazy_referral_rewards_enabled
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - referral_code
+          - referral_emails_enabled
+          - release_published_emails_enabled
+          - updated_at
+          - viewed_withdraw_info_dialog
+        computed_fields:
+          - latest_live_publish_date_dev
+          - latest_live_publish_date_prod
+        filter: {}
+        allow_aggregations: true
+  update_permissions:
+    - role: minion
+      permission:
+        columns:
+          - background_uri
+          - created_at
+          - description
+          - email
+          - handle
+          - isArtist
+          - isCurator
+          - isEmailVerified
+          - is_c2_artist
+          - name
+          - picture_uri
+          - playback_limit
+          - updated_at
+        filter: {}
+        check: {}
+    - role: self
+      permission:
+        columns:
+          - accepted_tos
+          - accepts_system_emails
+          - background_uri
+          - description
+          - email
+          - handle
+          - is_onboarded
+          - is_onboarded_to_referral_rewards
+          - lazy_referral_rewards_enabled
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - referral_code
+          - referral_emails_enabled
+          - release_published_emails_enabled
+          - viewed_withdraw_info_dialog
+        filter:
+          id:
+            _eq: X-Hasura-User-Id
+        check: null
+    - role: user
+      permission:
+        columns:
+          - accepted_tos
+          - accepts_system_emails
+          - background_uri
+          - description
+          - email
+          - handle
+          - is_onboarded
+          - is_onboarded_to_referral_rewards
+          - lazy_referral_rewards_enabled
+          - name
+          - picture_uri
+          - playback_limit
+          - purchase_emails_enabled
+          - referral_code
+          - referral_emails_enabled
+          - release_published_emails_enabled
+          - viewed_withdraw_info_dialog
+        filter:
+          id:
+            _eq: X-Hasura-User-Id
+        check: null
+  delete_permissions:
+    - role: minion
+      permission:
+        filter: {}
+    - role: self
+      permission:
+        filter:
+          id:
+            _eq: X-Hasura-User-Id
+    - role: user
+      permission:
+        filter:
+          id:
+            _eq: X-Hasura-User-Id

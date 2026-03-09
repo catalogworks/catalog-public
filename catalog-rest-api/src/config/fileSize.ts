@@ -1,0 +1,3 @@
+export const MAX_FILE_SIZE = 1500 * 1024 * 1024; // 1500MB
+export const MAX_BODY_SIZE = 2000 * 1024 * 1024; // 2000MB
+export const MAX_PROFILE_HEADER_SIZE = 10 * 1024 * 1024; // 10MB

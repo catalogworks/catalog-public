@@ -1,0 +1,8 @@
+query GetUserUploads($artistId: String!) {
+  uploads(
+    where: { artist_id: { _eq: $artistId } }
+    order_by: { created_at: desc }
+  ) {
+    ...UploadFragment
+  }
+}

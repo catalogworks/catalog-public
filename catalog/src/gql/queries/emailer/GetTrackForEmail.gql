@@ -1,0 +1,11 @@
+query GetTrackForEmail($tokenId: String!, $tokenContract: String!) {
+  tracks(where: { nft_id: { _eq: $tokenId }, contract_address: { _eq: $tokenContract  } }) {
+    title
+    artist {
+      name
+      handle
+    }
+    ipfs_hash_lossy_artwork
+    short_url
+  }
+}

@@ -1,0 +1,14 @@
+mutation DeletePlaylist($playlistId: uuid!) {
+  delete_playlists_tracks(where: { playlist_id: { _eq: $playlistId } }) {
+    returning {
+      id
+      track {
+        id
+        title
+      }
+    }
+  }
+  delete_playlists_by_pk(id: $playlistId) {
+    id
+  }
+}

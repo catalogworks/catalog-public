@@ -1,0 +1,1 @@
+alter table "public"."users" drop column "referral_emails_enabled";

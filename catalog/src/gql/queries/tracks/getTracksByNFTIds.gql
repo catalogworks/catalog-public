@@ -1,0 +1,5 @@
+query GetTracksByNFTIDs($nftIds: [String!]) {
+  tracks(where: { nft_id: { _in: $nftIds }, private: { _neq: true } }) {
+    ...TrackFragment
+  }
+}

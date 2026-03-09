@@ -1,0 +1,1 @@
+ALTER TABLE bookmarks DROP CONSTRAINT bookmarks_track_id_user_id_key;

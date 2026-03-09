@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /press
+Disallow: /upload
+Disallow: /spaces/new/*

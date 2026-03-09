@@ -1,0 +1,19 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0)">
+<rect x="11.3492" y="1.34924" width="1" height="21" fill="white"/>
+<rect x="1.34924" y="12.3492" width="1" height="21" transform="rotate(-90 1.34924 12.3492)" fill="white"/>
+<rect x="11.3492" y="1.34924" width="1" height="21" fill="white"/>
+<rect x="1.34924" y="12.3492" width="1" height="21" transform="rotate(-90 1.34924 12.3492)" fill="white"/>
+<rect x="18.9203" y="4.07107" width="1" height="21" transform="rotate(45 18.9203 4.07107)" fill="white"/>
+<rect x="4.07104" y="4.77818" width="1" height="21" transform="rotate(-45 4.07104 4.77818)" fill="white"/>
+<rect x="1.95715" y="8.293" width="1" height="21" transform="rotate(-67.5 1.95715 8.293)" fill="white"/>
+<rect x="8.29297" y="21.7413" width="0.999999" height="21" transform="rotate(-157.5 8.29297 21.7413)" fill="white"/>
+<rect x="2.33984" y="16.3294" width="1" height="21" transform="rotate(-112.5 2.33984 16.3294)" fill="white"/>
+<rect x="16.3293" y="21.3586" width="1" height="21" transform="rotate(157.5 16.3293 21.3586)" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>

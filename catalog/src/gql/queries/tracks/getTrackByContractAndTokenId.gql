@@ -1,0 +1,44 @@
+query GetTrackByContractAndTokenId(
+  $contractAddress: String!
+  $tokenId: String!
+) {
+  tracks(
+    where: {
+      private: { _neq: true }
+      contract_address: { _eq: $contractAddress }
+      nft_id: { _eq: $tokenId }
+    }
+  ) {
+    id
+    title
+    description
+    nft_id
+    ipfs_hash_audio
+    ipfs_hash_lossy_audio
+    ipfs_hash_lossy_artwork
+    ipfs_hash_artwork
+    ipfs_hash_metadata
+    nft_content_hash
+    nft_metadata_hash
+    artist_fee
+    created_at
+    duration
+    artist {
+      id
+      name
+      handle
+    }
+    track_number
+    project_title
+    project_notes
+    short_url
+    mime_type
+    contract_address
+    opted_out_of_cosigns
+    token {
+      cosign_tokens {
+        chain_id
+      }
+    }
+  }
+}

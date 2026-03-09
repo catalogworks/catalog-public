@@ -1,0 +1,5 @@
+query GetTrackByContentHash($contentHash: String!) {
+  tracks(where: { nft_content_hash: { _eq: $contentHash } }) {
+    ...TrackFragment
+  }
+}

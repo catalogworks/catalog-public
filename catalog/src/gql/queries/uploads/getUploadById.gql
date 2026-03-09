@@ -1,0 +1,5 @@
+query GetUploadById($uploadId: uuid!) {
+  uploads_by_pk(id: $uploadId) {
+    ...UploadFragment
+  }
+}

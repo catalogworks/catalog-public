@@ -1,0 +1,11 @@
+query GetCnftByContentHash($contentHash: String!) {
+  squidward_ {
+    cnft(where: { content_hash: { _eq: $contentHash } }) {
+      id
+      content_hash
+      metadata_uri
+      created_at_block_number
+      created_at_timestamp
+    }
+  }
+}

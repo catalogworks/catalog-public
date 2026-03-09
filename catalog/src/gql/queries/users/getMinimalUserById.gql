@@ -1,0 +1,14 @@
+query GetMinimalUserById($id: String!) {
+  users_by_pk(id: $id) {
+    id
+    name
+    handle
+    email
+    description
+    picture_uri
+    isArtist
+    isCurator
+    isEmailVerified
+    accepts_system_emails
+  }
+}

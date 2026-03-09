@@ -1,0 +1,38 @@
+mutation UpdateUserProfile(
+  $id: String!
+  $name: String
+  $description: String
+  $picture_uri: String
+  $links: [links_insert_input!]!
+) {
+  delete_links(where: {}) {
+    affected_rows
+    returning {
+      url
+    }
+  }
+  insert_links(objects: $links) {
+    returning {
+      id
+      url
+      type
+    }
+  }
+  update_users_by_pk(
+    _set: { name: $name, description: $description, picture_uri: $picture_uri }
+    pk_columns: { id: $id }
+  ) {
+    id
+    handle
+    name
+    email
+    description
+    picture_uri
+    isArtist
+    links {
+      type
+      url
+      user_id
+    }
+  }
+}

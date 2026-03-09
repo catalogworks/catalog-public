@@ -1,0 +1,1 @@
+ALTER TABLE bookmarks ADD CONSTRAINT bookmarks_track_id_user_id_key UNIQUE(track_id, user_id);

@@ -1,0 +1,54 @@
+{
+  "root": true,
+  "extends": ["eslint:recommended", "next", "plugin:vitest/recommended"],
+  "plugins": ["vitest"],
+  "rules": {
+    "react/no-unescaped-entities": "warn",
+    "react/display-name": "warn",
+    "no-shadow": "warn",
+    "no-unused-vars": "warn",
+    "no-undef": "warn",
+    "no-dupe-keys": "warn",
+    "no-constant-condition": "warn",
+    "no-fallthrough": "warn",
+    "no-irregular-whitespace": "warn",
+    "no-extra-boolean-cast": "warn",
+    "no-empty-pattern": "warn",
+    "curly": ["warn"]
+  },
+  "globals": {
+    "Promise": "readonly"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.ts", "**/*.tsx"],
+      "extends": [
+        "plugin:@typescript-eslint/recommended",
+        "eslint:recommended"
+      ],
+      "parser": "@typescript-eslint/parser",
+      "plugins": ["@typescript-eslint"],
+      "rules": {
+        "@typescript-eslint/no-unused-vars": "warn",
+        "no-unused-vars": "warn",
+        "no-undef": "warn",
+        "no-dupe-keys": "warn",
+        "no-constant-condition": "warn",
+        "no-fallthrough": "warn",
+        "no-irregular-whitespace": "warn",
+        "no-extra-boolean-cast": "warn",
+        "no-empty-pattern": "warn",
+        "@typescript-eslint/ban-ts-comment": "warn",
+        "@typescript-eslint/no-var-requires": "off"
+      }
+    },
+    {
+      "files": ["*.graphql", "*.gql"],
+      "parser": "@graphql-eslint/eslint-plugin",
+      "plugins": ["@graphql-eslint"],
+      "rules": {
+        "@graphql-eslint/known-type-names": "error"
+      }
+    }
+  ]
+}

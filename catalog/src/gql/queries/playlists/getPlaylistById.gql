@@ -1,0 +1,5 @@
+query GetPlaylistById($playlistId: uuid!, $chainsToIgnore: [Int!]) {
+  playlists_by_pk(id: $playlistId) {
+    ...PlaylistFragment
+  }
+}

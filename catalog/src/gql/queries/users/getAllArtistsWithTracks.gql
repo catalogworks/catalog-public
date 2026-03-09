@@ -1,0 +1,26 @@
+query GetAllArtistsWithTracks(
+  $orderBy: [users_order_by!] = [{ created_at: desc }]
+  $offset: Int = 0
+  $limit: Int
+) {
+  users_aggregate(where: { _and: { catalog: {}, isArtist: { _eq: true } } }) {
+    aggregate {
+      count
+    }
+  }
+  catalog_users(
+    where: { _and: { catalog: {}, isArtist: { _eq: true } } }
+    order_by: $orderBy
+    offset: $offset
+    limit: $limit
+  ) {
+    id
+    name
+    handle
+    isArtist
+    picture_uri
+    catalog {
+      id
+    }
+  }
+}

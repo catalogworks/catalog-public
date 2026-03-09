@@ -1,0 +1,22 @@
+query GetBookmarksByUserId($userId: String!, $chainsToIgnore: [Int!]) {
+  bookmarks(
+    where: {
+        user_id: { _eq: $userId },
+        track: { private: { _neq: true } }
+        _or: [
+            { track: { chain_id: { _is_null: true } } },
+            { track: { chain_id: { _nin: $chainsToIgnore } } },
+        ]
+    }
+    order_by: { created_at: desc }
+  ) {
+    id
+    track_id
+    user_id
+    created_at
+    updated_at
+    track {
+      ...TrackFragment
+    }
+  }
+}

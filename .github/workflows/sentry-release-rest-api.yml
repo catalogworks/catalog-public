@@ -1,0 +1,29 @@
+name: Sentry Release - REST API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "catalog-rest-api/**"
+
+jobs:
+  create-sentry-release:
+    name: Create Sentry Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # fetch all history for proper versioning
+
+      - name: Create Sentry release
+        uses: getsentry/action-release@v3
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_REST_API_PROJECT }}
+        with:
+          environment: production
+          version: rest-api@${{ github.sha }} # prefixed with 'rest-api' to distinguish from other releases in this monorepo

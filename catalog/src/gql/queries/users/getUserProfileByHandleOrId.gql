@@ -1,0 +1,15 @@
+query GetUserProfileByHandleOrId(
+  $handleOrId: String!
+  $chainsToIgnore: [Int!] = [8453, 84532]
+) {
+  catalog_users(
+    where: {
+      _or: [
+        { id: { _ilike: $handleOrId } }
+        { handle: { _ilike: $handleOrId } }
+      ]
+    }
+  ) {
+    ...UserFragment
+  }
+}

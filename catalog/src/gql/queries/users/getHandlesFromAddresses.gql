@@ -1,0 +1,8 @@
+query GetUsersFromAddresses($addresses: [String!]!) {
+  catalog_users(where: { id: { _in: $addresses } }) {
+    id
+    handle
+    name
+    picture_uri
+  }
+}

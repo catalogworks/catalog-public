@@ -1,0 +1,30 @@
+fragment UploadFragment on uploads {
+  id
+  artist {
+    id
+    name
+    handle
+  }
+  artist_fee
+  royalty_payout_address
+  artist_id
+  artwork_mime_type
+  content_hash
+  created_at
+  description
+  duration
+  ipfs_hash_artwork
+  ipfs_hash_audio
+  ipfs_hash_lossy_artwork
+  ipfs_hash_lossy_audio
+  mime_type
+  short_url
+  slug
+  title
+  updated_at
+  track_number
+  project_title
+  project_notes
+  tags
+  opt_out_of_cosigns
+}

@@ -1,0 +1,9 @@
+query GetBookmarksByTrackId ($trackId: uuid!) {
+  bookmarks(where: {track_id: {_eq: $trackId}} order_by: {created_at: desc}){
+    id
+    track_id
+    user_id
+    created_at
+    updated_at
+  }
+}

@@ -1,0 +1,28 @@
+type Mutation {
+  CreateUser(
+    name: String!
+    description: String
+    handle: String!
+    address: String!
+    email: String
+  ): CreateUserOutput
+}
+
+type Query {
+  GetUsers: GetUsersOutput
+}
+
+type GetUsersOutput {
+  id: uuid!
+  name: String!
+}
+
+type CreateUserOutput {
+  address: String!
+  description: String
+  handle: String!
+  id: uuid!
+  name: String!
+  email: String
+}
+

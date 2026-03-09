@@ -1,0 +1,1 @@
+ALTER TABLE uploads ADD COLUMN opt_out_of_cosigns BOOLEAN DEFAULT FALSE NULL;

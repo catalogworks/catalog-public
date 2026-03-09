@@ -1,0 +1,9 @@
+query GetAllTracks(
+  $orderBy: [tracks_order_by!] = [{ created_at: desc }]
+  $offset: Int = 0
+  $limit: Int
+) {
+  tracks(order_by: $orderBy, offset: $offset, limit: $limit) {
+    ...TrackFragment
+  }
+}

@@ -1,0 +1,7 @@
+mutation UpdateUserProof($id: String!, $proof: [String!]) {
+  update_users_by_pk(_set: { proof: $proof }, pk_columns: { id: $id }) {
+    id
+    isArtist
+    proof
+  }
+}

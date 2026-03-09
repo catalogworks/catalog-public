@@ -1,0 +1,227 @@
+.playerTransition {
+  position: fixed;
+  bottom: 0;
+  animation: slide-up 0.6s;
+  animation-timing-function: ease;
+}
+
+@keyframes slide-up {
+  0% {
+    transform: translateY(75px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.progress::-webkit-progress-value {
+  transition: width 3s linear;
+}
+
+/* Safari and Chrome */
+@-webkit-keyframes rotating {
+  from {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  to {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotating {
+  from {
+    -ms-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  to {
+    -ms-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -webkit-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+.rotating {
+  -webkit-animation: rotating 2s linear infinite;
+  -moz-animation: rotating 2s linear infinite;
+  -ms-animation: rotating 2s linear infinite;
+  -o-animation: rotating 2s linear infinite;
+  animation: rotating 2s linear infinite;
+}
+
+.hoverBox {
+  height: 100%;
+  width: 100%;
+  z-index: 10000;
+}
+
+.repeatOn {
+  filter: invert(82%) sepia(77%) saturate(2270%) hue-rotate(313deg)
+    brightness(103%) contrast(103%);
+}
+
+.repeatOff {
+  filter: invert(100%) sepia(3%) saturate(2%) hue-rotate(126deg)
+    brightness(119%) contrast(100%);
+}
+
+.scrubBar {
+  position: relative;
+  width: 100%;
+}
+.slier {
+  width: 100%;
+}
+
+input[type='range'].mobileSlider::-webkit-slider-thumb {
+  /* removing default appearance */
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+}
+
+input[type='range'].mobileSlider::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+}
+input[type='range'].mobileSlider::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  appearance: none;
+  width: '100%';
+  background: transparent;
+}
+
+/* Hide the thumb of the input range */
+input[type='range'].slider::-webkit-slider-thumb {
+  appearance: none;
+  visibility: hidden;
+  background: transparent;
+  border: none;
+}
+
+/* Hide the thumb of the input range Firefox */
+input[type='range'].slider::-moz-range-thumb {
+  appearance: none;
+  visibility: hidden;
+  background: transparent;
+  border: none;
+  position: relative;
+}
+
+/* Style the custom thumb */
+.customThumb {
+  position: absolute;
+  height: 18px;
+  width: 16px;
+  top: 50%;
+  transform: translateY(-60%) translateX(-50%);
+  margin-bottom: 17px;
+  background: url('/assets/icons/music/needle.svg') no-repeat center;
+  background-size: contain;
+  z-index: 10001;
+}
+
+/* Style the custom ghost thumb */
+.customGhostThumb {
+  position: absolute;
+  height: 18px;
+  width: 16px;
+  top: 50%;
+  transform: translateY(-60%) translateX(-50%);
+  margin-bottom: 17px;
+  background: url('/assets/icons/music/needle.svg') no-repeat center;
+  background-size: contain;
+  opacity: 0.5;
+  z-index: 10000;
+}
+
+input[type='range'].slider::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  appearance: none;
+  width: '100%';
+  background: transparent;
+}
+
+/* range track Firefox */
+input[type='range'].slider::-moz-range-track {
+  -webkit-appearance: none;
+  appearance: none;
+  width: '100%';
+  background: transparent;
+}
+
+input[type='range'].slider:focus {
+  outline: none;
+}
+input[type='range'].slider::-ms-track {
+  -webkit-appearance: none;
+  display: none;
+  appearance: none;
+  width: '100%';
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+/* STYLES FOR SCRUB BAR IN TRACK DETAIL - 
+TODO REMOVE AFTER TRACK DETAIL PAGE REFACTOR */
+
+.scrubBarTrackDetail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20vw;
+  transition: ease-in-out 0.1s;
+}
+
+.scrubBarInputTrackDetail {
+  border-radius: 4px;
+  height: 4px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.scrubBarInputTrackDetail::-webkit-slider-thumb {
+  visibility: visible;
+  box-shadow: 0px 0px 0px #ffffff, 0px 0px 0px #ffffff;
+  border: 0px solid #ffffff;
+  height: 11px;
+  width: 11px;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.scrubBarInputTrackDetail::-moz-range-thumb {
+  visibility: visible;
+  box-shadow: 0px 0px 0px #ffffff, 0px 0px 0px #ffffff;
+  border: 0px solid #ffffff;
+  height: 11px;
+  width: 11px;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+input[type='range'].scrubBarInputTrackDetail::-moz-range-track {
+  -webkit-appearance: none;
+  appearance: none;
+  width: '100%';
+  background: transparent;
+}

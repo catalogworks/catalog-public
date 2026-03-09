@@ -1,0 +1,17 @@
+export const FINALIZED_BID = "Finalized";
+export const PRESSED_RECORD = "PRESSED_RECORD";
+export const TRANSFER = "TRANSFER";
+export const CREATED_V3_AUCTION = "CREATED";
+export const ACTIVE_V3_AUCTION = "ACTIVE";
+export const CREATED_AUCTION = "CREATED_AUCTION";
+export const APPROVED_AUCTION = "APPROVED_AUCTION";
+export const ENDED_AUCTION = "ENDED_AUCTION";
+export const PENDING = "Pending";
+export const ACTIVE = "Active";
+export const CANCELED = "Canceled";
+export const FINISHED = "Finished";
+export const FINAL = "Final";
+export const FINALIZED = "FINALIZED";
+export const ENDED = "ENDED";
+export const CLG_0 = "catalog-20210202";
+export const CLG_VERSIONS = [CLG_0];

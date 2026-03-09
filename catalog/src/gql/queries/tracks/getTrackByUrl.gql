@@ -1,0 +1,62 @@
+query GetTrackByUrl($handleOrId: String!, $trackShortUrlOrSlug: String!, $chainsToIgnore: [Int!]) {
+  tracks(
+    where: {
+      private: { _neq: true }
+      _and: [
+        {
+          _or: [
+            { chain_id: { _is_null: true } },
+            { chain_id: { _nin: $chainsToIgnore } }
+          ]
+        },
+        {
+          _or: [
+            { short_url: { _ilike: $trackShortUrlOrSlug } }
+            { slug: { _ilike: $trackShortUrlOrSlug } }
+          ]
+        }
+        {
+          artist: {
+            _or: [
+              { handle: { _ilike: $handleOrId } }
+              { id: { _ilike: $handleOrId } }
+            ]
+          }
+        }
+      ]
+    }
+  ) {
+    id
+    title
+    description
+    nft_id
+    ipfs_hash_audio
+    ipfs_hash_lossy_audio
+    ipfs_hash_lossy_artwork
+    ipfs_hash_artwork
+    ipfs_hash_metadata
+    nft_content_hash
+    nft_metadata_hash
+    artist_fee
+    created_at
+    duration
+    artist {
+      id
+      name
+      handle
+    }
+    track_number
+    project_title
+    project_notes
+    short_url
+    mime_type
+    contract_address
+    opted_out_of_cosigns
+    token {
+      cosign_tokens {
+        chain_id
+      }
+    }
+    private
+  }
+}

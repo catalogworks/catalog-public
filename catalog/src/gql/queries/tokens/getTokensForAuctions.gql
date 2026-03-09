@@ -1,0 +1,140 @@
+query getTokensForAuctions(
+  $offset: Int = 0
+  $limit: Int = 20
+  $orderBy: [squidward_token_order_by!]
+) @cached {
+  squidward_ {
+    token(
+      where: {
+        _or: [
+          { cnft: { creator: { _is_null: false } } }
+          { media: { creator: { _is_null: false } } }
+        ]
+        _and: {
+          _or: [
+            {
+              currentV3Auction: {
+                status: { _eq: "ACTIVE" }
+                expected_end_timestamp: { _gt: "now()" }
+              }
+            }
+            {
+              currentV3Auction: {
+                status: { _eq: "CREATED" }
+                reserve_price: { _is_null: false }
+                expected_end_timestamp: { _is_null: true }
+              }
+            }
+            {
+              currentV2Auction: {
+                status: { _eq: "ACTIVE" }
+                expected_end_timestamp: { _gt: "now()" }
+              }
+            }
+            {
+              currentV2Auction: {
+                status: { _eq: "ACTIVE" }
+                expected_end_timestamp: { _is_null: true }
+                current_bid_amount: { _is_null: true }
+              }
+            }
+          ]
+        }
+      }
+      order_by: $orderBy
+      offset: $offset
+      limit: $limit
+    ) {
+      token_id
+      token_index
+      token_contract
+      currentV1Ask {
+        status
+        amount
+        currency_address
+        seller
+      }
+      currentV3Ask {
+        status
+        amount
+        currency_address
+        seller
+      }
+      currentV2Auction(where: { status: { _is_null: false } }) {
+        approved
+        approved_at_block_number
+        approved_at_timestamp
+        approved_at_tx_hash
+        auction_id
+        canceled_at_block_number
+        canceled_at_timestamp
+        canceled_at_tx_hash
+        created_at_block_number
+        created_at_timestamp
+        created_at_tx_hash
+        curator
+        curator_fee_percentage
+        currency_address
+        current_bid_amount
+        current_bid_id
+        current_bidder
+        duration
+        expected_end_timestamp
+        finalized_at_block_number
+        finalized_at_timestamp
+        finalized_at_tx_hash
+        first_bid_timestamp
+        id
+        reserve_price
+        seller
+        status
+        token_contract
+        token_id
+        token_index
+        winner
+      }
+      currentV3Auction(where: { status: { _is_null: false } }) {
+        canceled_at_block_number
+        canceled_at_event_id
+        canceled_at_timestamp
+        canceled_at_tx_hash
+        created_at_block_number
+        created_at_event_id
+        created_at_timestamp
+        created_at_tx_hash
+        currency_address
+        current_bid_amount
+        current_bid_id
+        current_bidder
+        duration
+        expected_end_timestamp
+        finalized_at_block_number
+        finalized_at_event_id
+        finalized_at_timestamp
+        finalized_at_tx_hash
+        finder
+        finders_fee_bps
+        first_bid_timestamp
+        id
+        listing_fee_bps
+        listing_fee_recipient
+        module_address
+        reserve_price
+        seller
+        seller_funds_recipient
+        start_timestamp
+        status
+        token_contract
+        token_id
+        token_index
+        winner
+        v3_auction_ended_event {
+          timestamp
+        }
+      }
+      track {
+        ...TrackFragment
+      }
+    }
+  }
+}

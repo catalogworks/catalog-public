@@ -1,0 +1,55 @@
+/* Make clicks pass-through */
+#nprogress {
+  pointer-events: none;
+}
+
+/* Remove these to get rid of the spinner */
+#nprogress .spinner {
+  display: block;
+  position: fixed;
+  z-index: 1031;
+  top: 4px;
+  right: 4px;
+}
+
+#nprogress .spinner-icon {
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+
+  border: solid 2px transparent;
+  border-top-color: rgba(200, 200, 200, 0.85);
+  border-left-color: rgba(200, 200, 200, 0.85);
+  /* opacity: 0.5; */
+  border-radius: 50%;
+
+  -webkit-animation: nprogress-spinner 1000ms linear infinite;
+  animation: nprogress-spinner 1000ms linear infinite;
+}
+
+.nprogress-custom-parent {
+  overflow: hidden;
+  position: relative;
+}
+
+.nprogress-custom-parent #nprogress .spinner,
+.nprogress-custom-parent #nprogress .bar {
+  position: absolute;
+}
+
+@-webkit-keyframes nprogress-spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
+}
+@keyframes nprogress-spinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

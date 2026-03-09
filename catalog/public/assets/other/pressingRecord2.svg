@@ -1,0 +1,27 @@
+<svg width="296" height="296" viewBox="0 0 296 296" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.5">
+<circle cx="148" cy="148.004" r="139" fill="#202020"/>
+<circle cx="148" cy="148.004" r="139" fill="url(#paint0_diamond)"/>
+<circle cx="148" cy="148.004" r="139" fill="url(#paint1_linear)"/>
+<circle cx="148" cy="148.004" r="139" stroke="#575757" stroke-width="2"/>
+</g>
+<circle opacity="0.5" cx="148" cy="148" r="147" stroke="url(#paint2_linear)" stroke-width="2"/>
+<circle cx="148" cy="148.004" r="10.5" fill="#0C0C0C" stroke="white"/>
+<defs>
+<radialGradient id="paint0_diamond" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(148 148.004) rotate(-95.5824) scale(133.638 65.1904)">
+<stop stop-color="white" stop-opacity="0.4"/>
+<stop offset="1" stop-color="#414141" stop-opacity="0"/>
+<stop offset="1" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear" x1="136.272" y1="-3.72384" x2="32.5" y2="285" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0C0C0C"/>
+<stop offset="0.0001" stop-color="#0C0C0C"/>
+<stop offset="1" stop-color="#050505" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear" x1="0" y1="0" x2="299.512" y2="3.59706" gradientUnits="userSpaceOnUse">
+<stop offset="0.134079" stop-color="#BB6357"/>
+<stop offset="0.415341" stop-color="#53B379"/>
+<stop offset="0.821607" stop-color="#8154AE"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,12 @@
+mutation RemoveBookmarkById($bookmarkId: uuid!){
+  delete_bookmarks(where: {
+    id: {_eq: $bookmarkId}
+  }){
+    returning{
+      deleted_at
+      id
+      user_id
+      track_id
+    }
+  }
+}

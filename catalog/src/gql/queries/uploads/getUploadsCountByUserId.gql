@@ -1,0 +1,7 @@
+query GetUploadsCountByUserId($userId: String!) {
+  uploads_aggregate(where: { artist_id: { _eq: $userId } }) {
+    aggregate {
+      count
+    }
+  }
+}

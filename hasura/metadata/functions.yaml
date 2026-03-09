@@ -1,0 +1,24 @@
+- function:
+    name: migrate_bookmarks
+    schema: public
+  configuration:
+    custom_root_fields: {}
+    exposed_as: mutation
+- function:
+    name: search_artists
+    schema: public
+- function:
+    name: search_playlists
+    schema: public
+- function:
+    name: search_tags
+    schema: public
+- function:
+    name: search_tracks
+    schema: public
+- function:
+    name: search_tracks2
+    schema: public
+- function:
+    name: search_users
+    schema: public

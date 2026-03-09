@@ -1,0 +1,8 @@
+query GetAllArtistsOnAllowlist {
+  catalog_users(
+    where: { isArtist: { _eq: true }, proof: { _neq: null} }
+    order_by: { created_at: desc }
+  ) {
+    id
+  }
+}

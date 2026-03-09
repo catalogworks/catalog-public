@@ -1,0 +1,28 @@
+query GetUserById($id: String!, $chainsToIgnore: [Int!] = [8453, 84532]) {
+  users_by_pk(id: $id) {
+    id
+    name
+    handle
+    email
+    description
+    picture_uri
+    isArtist
+    isCurator
+    isEmailVerified
+    accepts_system_emails
+    catalog(where: { private: { _neq: true } }, order_by: { created_at: asc }) {
+      ...TrackFragment
+    }
+    links {
+      type
+      url
+      user_id
+    }
+    uploads {
+      id
+    }
+    playlists(order_by: { created_at: desc }) {
+      ...PlaylistFragment
+    }
+  }
+}

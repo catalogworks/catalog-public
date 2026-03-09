@@ -1,0 +1,44 @@
+import { uploadTrackWorkerEvents } from "./uploadTrackWorker";
+import { uploadCRAudioWorkerEvents } from "./uploadCRAudioWorker";
+import { uploadReleaseWorkerEvents } from "./uploadReleaseWorker";
+import { uploadCRArtworkWorkerEvents } from "./uploadCRArtworkWorker";
+import { editReleaseWorkerEvents } from "./editReleaseWorker";
+import { deployCRContractWorkerEvents } from "./deployCRContractWorker";
+import { uploadProfilePictureWorkerEvents } from "./uploadProfilePictureWorker";
+import { purchaseCRTrackWorkerEvents } from "./purchaseCRTrackWorker";
+import { setupCRAlbumWorkerEvents } from "./setupCRAlbumWorker";
+import { updateCRPayoutWorkerEvents } from "./updateCRPayoutWorker";
+import { purchaseCRAlbumWorkerEvents } from "./purchaseCRAlbumWorker";
+import { purchaseCosignTokenWorkerEvents } from "./purchaseCosignTokenWorker";
+import { setupCRTrackWorkerEvents } from "./setupCRTrackWorker";
+import { distributeSplitsWorkerEvents } from "./distributeSplitsWorker";
+import { fundArweaveWorkerEvents } from "./fundArweaveWorker";
+import { withdrawUSDCWorkerEvents } from "./withdrawUSDCWorker";
+import { uploadProfileHeaderWorkerEvents } from "./uploadProfileHeaderWorker";
+import { uploadReleaseBackgroundWorkerEvents } from "./uploadReleaseBackgroundWorker";
+import { updateCRReferralRewardWorkerEvents } from "./updateCRReferralRewardWorker";
+import { submit7702UpgradeWorkerEvents } from "./submit7702UpgradeWorker";
+
+// NOTE - when writing a new worker, adding the worker event initializer here sets it up
+export const workerEvents = () => {
+  uploadTrackWorkerEvents();
+  uploadCRAudioWorkerEvents();
+  uploadReleaseWorkerEvents();
+  uploadCRArtworkWorkerEvents();
+  editReleaseWorkerEvents();
+  deployCRContractWorkerEvents();
+  uploadProfilePictureWorkerEvents();
+  purchaseCRTrackWorkerEvents();
+  setupCRAlbumWorkerEvents();
+  setupCRTrackWorkerEvents();
+  purchaseCRAlbumWorkerEvents();
+  updateCRPayoutWorkerEvents();
+  purchaseCosignTokenWorkerEvents();
+  distributeSplitsWorkerEvents();
+  fundArweaveWorkerEvents();
+  withdrawUSDCWorkerEvents();
+  uploadProfileHeaderWorkerEvents();
+  uploadReleaseBackgroundWorkerEvents();
+  updateCRReferralRewardWorkerEvents();
+  submit7702UpgradeWorkerEvents();
+};

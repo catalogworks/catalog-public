@@ -1,0 +1,74 @@
+query GetCollectionByUserId($userId: String) {
+  squidward_ {
+    token(
+      where: {
+        creator: { _nilike: $userId }
+        _or: [
+          { owner: { _ilike: $userId } }
+          {
+            _and: [
+              # token is in escrow by Zora V2 Auction House
+              { owner: { _eq: "0xE468cE99444174Bd3bBBEd09209577d25D1ad673" } }
+              { currentV2Auction: { seller: { _ilike: $userId } } }
+            ]
+          }
+          {
+            _and: [
+              # token is in escrow by Zora V3 Auction House
+              { owner: { _eq: "0x5f7072E1fA7c01dfAc7Cf54289621AFAaD2184d0" } }
+              { currentV3Auction: { seller: { _ilike: $userId } } }
+            ]
+          }
+        ]
+      }
+    ) {
+      id
+      currentV1Ask {
+        amount
+        currency_address
+        seller
+        status
+      }
+      currentV3Ask {
+        amount
+        currency_address
+      }
+      currentV2Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+      }
+      currentV3Auction {
+        status
+        reserve_price
+        currency_address
+        expected_end_timestamp
+      }
+      v1asks(order_by: { created_at_block_number: desc }, limit: 1) {
+        amount
+        currency_address
+        seller
+        status
+      }
+      token_transfer_events(order_by: { block_number: asc }) {
+        to
+        block_number
+      }
+      track {
+        id
+        short_url
+        duration
+        ipfs_hash_lossy_audio
+        ipfs_hash_lossy_artwork
+        project_title
+        title
+        private
+        artist {
+          name
+          handle
+        }
+      }
+    }
+  }
+}

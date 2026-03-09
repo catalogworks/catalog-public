@@ -1,0 +1,2 @@
+ALTER TABLE playlists_tracks
+DROP CONSTRAINT playlists_tracks_track_id_playlist_id_key;

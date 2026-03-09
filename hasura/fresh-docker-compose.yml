@@ -1,0 +1,58 @@
+version: "3.6"
+services:
+  postgres:
+    build:
+      context: ./Docker
+      dockerfile: freshdb.Dockerfile
+    image: postgres:17
+    restart: always
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: postgrespassword
+
+  postgres-hasura-internal:
+    image: postgres:17
+    restart: always
+    ports:
+      - "5469:5469"
+    build:
+      context: ./Docker
+      dockerfile: metadatadb.Dockerfile
+    environment:
+      POSTGRES_USER: internaluser
+      POSTGRES_PASSWORD: internalpassword
+      POSTGRES_DB: internaldb
+      PGPORT: 5469
+
+    volumes:
+      - internal_db_data:/var/lib/postgresql/data
+
+  graphql-engine:
+    image: hasura/graphql-engine:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - postgres-hasura-internal
+    restart: always
+    environment:
+      HASURA_GRAPHQL_METADATA_DATABASE_URL: postgres://internaluser:internalpassword@postgres-hasura-internal:5469/internaldb
+      HASURA_GRAPHQL_DATABASE_URL: postgres://postgres:postgrespassword@postgres:5432/postgres
+      HASURA_GRAPHQL_ENABLE_CONSOLE: "true"
+      HASURA_GRAPHQL_DEV_MODE: "true"
+      HASURA_GRAPHQL_ENABLED_LOG_TYPES: startup, http-log, webhook-log, websocket-log, query-log
+      CATALOG_SUBGRAPH_ENDPOINT: https://api.goldsky.com/api/public/project_clalmwbis05jl0hyyb37d1kom/subgraphs/catalogworks/clg-shared-mainnet-nometadata/gn
+      CATALOG_RADIO_GRAPHQL_ADMIN_SECRET: "${CATALOG_RADIO_HASURA_ADMIN_SECRET}"
+      HASURA_GRAPHQL_ADMIN_SECRET: "${HASURA_GRAPHQL_ADMIN_SECRET}"
+      HASURA_GRAPHQL_JWT_SECRET: "${HASURA_GRAPHQL_JWT_SECRET}"
+      HASURA_GRAPHQL_UNAUTHORIZED_ROLE: anonymous
+      SQUIDWARD_GRAPHQL_ADMIN_SECRET: "${SQUIDWARD_GRAPHQL_ADMIN_SECRET}"
+      SQUIDWARD_ENDPOINT: "${SQUIDWARD_ENDPOINT}"
+      CATALOG_NOTIFICATIONS_URL: "${CATALOG_NOTIFICATIONS_URL}"
+      CATALOG_NOTIFICATIONS_BEARER_HEADER_VALUE: "Bearer ${CATALOG_NOTIFICATIONS_BEARER_TOKEN}"
+volumes:
+  db_data:
+  internal_db_data:

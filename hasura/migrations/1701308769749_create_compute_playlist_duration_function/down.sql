@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS compute_playlist_duration(playlists);

@@ -1,0 +1,8 @@
+mutation ToggleCosignOptOutForTrack($trackId: uuid!, $optOut: Boolean!) {
+  update_tracks_by_pk(
+    pk_columns: { id: $trackId }
+    _set: { opted_out_of_cosigns: $optOut }
+  ) {
+    ...TrackFragment
+  }
+}

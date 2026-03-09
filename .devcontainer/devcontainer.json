@@ -1,0 +1,37 @@
+{
+  "name": "Catalog",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "args": {
+      "VARIANT": "18"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4
+  },
+  "postCreateCommand": {
+    "yarn": "yarn",
+    "seed": "heroku pg:backups:download -a catalogworks-prod -o hasura/Docker/docker-entrypoint-initdb.d/latest.dump"
+  },
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/zsh"
+  },
+  "extensions": ["dbaeumer.vscode-eslint"],
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers-contrib/features/heroku-cli:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  },
+  "portsAttributes": {
+    "3000": {
+      "label": "Application",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "forwardPorts": [3000]
+}

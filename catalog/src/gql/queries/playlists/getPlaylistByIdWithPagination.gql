@@ -1,0 +1,60 @@
+query GetPlaylistByIdWithPagination(
+  $playlistId: uuid!
+  $limit: Int
+  $chainsToIgnore: [Int!]
+  $offset: Int = 0
+) {
+  playlists(where: { id: { _eq: $playlistId } }) {
+    id
+    created_at
+    creator {
+      id
+      handle
+      name
+      picture_uri
+    }
+    title
+    description
+    isPrivate
+    ipfs_hash_background
+    ipfs_hash_cover_img
+    type
+    allTracks: tracks(
+      where: {
+        _and: [
+          { track: { private: { _neq: true } } }
+          {
+            _or: [
+              { track: { chain_id: { _nin: $chainsToIgnore } } }
+              { track: { chain_id: { _is_null: true } } }
+            ]
+          }
+        ]
+      }
+    ) {
+      track {
+        ...TrackFragment
+      }
+    }
+    tracks(
+      limit: $limit
+      offset: $offset
+      where: {
+        _and: [
+          { track: { private: { _neq: true } } }
+          {
+            _or: [
+              { track: { chain_id: { _nin: $chainsToIgnore } } }
+              { track: { chain_id: { _is_null: true } } }
+            ]
+          }
+        ]
+      }
+      order_by: { order: asc }
+    ) {
+      track {
+        ...TrackFragment
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+mutation CreateTrack(
+  $artist_id: String!
+  $artist_fee: numeric
+  $title: String!
+  $description: String
+  $duration: numeric!
+  $slug: String!
+  $mime_type: String!
+  $short_url: String!
+  $ipfs_hash_audio: String!
+  $ipfs_hash_artwork: String!
+  $ipfs_hash_lossy_audio: String!
+  $ipfs_hash_lossy_artwork: String!
+  $nft_id: String
+  $nft_content_hash: String
+  $nft_metadata_hash: String
+  $ipfs_hash_metadata: String
+  $version: String
+  $project_title: String
+  $project_notes: String
+  $track_number: Int
+  $contract_address: String!
+) {
+  insert_tracks_one(
+    object: {
+      artist_id: $artist_id
+      artist_fee: $artist_fee
+      title: $title
+      description: $description
+      duration: $duration
+      slug: $slug
+      mime_type: $mime_type
+      short_url: $short_url
+      ipfs_hash_audio: $ipfs_hash_audio
+      ipfs_hash_artwork: $ipfs_hash_artwork
+      ipfs_hash_lossy_audio: $ipfs_hash_lossy_audio
+      ipfs_hash_lossy_artwork: $ipfs_hash_lossy_artwork
+      nft_id: $nft_id
+      nft_content_hash: $nft_content_hash
+      nft_metadata_hash: $nft_metadata_hash
+      ipfs_hash_metadata: $ipfs_hash_metadata
+      version: $version
+      project_title: $project_title
+      project_notes: $project_notes
+      track_number: $track_number
+      contract_address: $contract_address
+    }
+  ) {
+    ...TrackFragment
+  }
+}

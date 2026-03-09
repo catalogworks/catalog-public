@@ -1,0 +1,6 @@
+- name: zora_v1
+  definition:
+    timeout_seconds: 60
+    url: https://api.thegraph.com/subgraphs/name/ourzora/zora-v1-rinkeby
+  comment: null
+  permissions: null

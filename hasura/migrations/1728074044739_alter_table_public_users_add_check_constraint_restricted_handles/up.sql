@@ -1,0 +1,2 @@
+alter table "public"."users" add constraint "restricted_handles" check (handle NOT IN ('about', 'account', 'discover', 'explore', 'dashboard', 'wiki', 'faq', 'feed', 'notifications', 'schemas', 'search', 'settings', 'signup', 'spaces', 'splits', 'terms', 'privacy', 'upload', 'uploads', 'verify', 'tag', 'tags', '404', '500', 'artists', 'listeners', 'collections', 'support', 'help'));
+alter table "public"."users" add constraint "invalid_handle_characters" check (handle ~ '^[a-z0-9-]+$');
